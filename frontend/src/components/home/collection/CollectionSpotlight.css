@@ -1,0 +1,272 @@
+/* “Turn Heads” spotlight — hover a name to preview its product, stage follows along. */
+.spotlight {
+  padding: clamp(34px, 4.5vw, 64px) 0 clamp(48px, 7vw, 96px);
+  background: var(--surface);
+}
+
+.spotlight__inner {
+  display: grid;
+  gap: clamp(34px, 5vw, 64px);
+  align-items: stretch;
+}
+
+.spotlight__copy {
+  min-width: 0;
+}
+
+.spotlight__title {
+  font-family: var(--font-body);
+  font-size: clamp(28px, 7.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.spotlight__lede {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted-2);
+}
+
+.spotlight__list {
+  position: relative;
+  margin-top: clamp(34px, 5vw, 62px);
+}
+
+.spotlight__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(15px, 1.6vw, 20px) 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.spotlight__row-name {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight__row:hover .spotlight__row-name,
+.spotlight__row.is-active .spotlight__row-name {
+  transform: translateX(6px);
+}
+
+.spotlight__row-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.spotlight__row-more {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight__row:hover .spotlight__row-more,
+.spotlight__row.is-active .spotlight__row-more {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.spotlight__row svg {
+  transition: transform 0.28s ease;
+}
+
+.spotlight__row:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Floating product preview that follows the pointer, sliding in left → right. */
+.spotlight__preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 152px;
+  height: 190px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #efeeec;
+  box-shadow: 0 18px 40px rgba(20, 20, 30, 0.18);
+  pointer-events: none;
+}
+
+.spotlight__preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotlight__all {
+  display: inline-block;
+  margin-top: clamp(34px, 4vw, 52px);
+  padding-bottom: 5px;
+  border-bottom: 2px solid currentColor;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.spotlight__all:hover {
+  color: var(--red);
+}
+
+.spotlight__stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  border-radius: 8px;
+  background: #efeeec;
+}
+
+.spotlight__stage-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.spotlight__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.spotlight__card {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(20, 20, 30, 0.12);
+}
+
+.spotlight__card-name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.spotlight__card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spotlight__card-price .is-compare {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.spotlight__quick {
+  flex-shrink: 0;
+  padding: 15px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.25s ease;
+}
+
+.spotlight__quick:hover {
+  background: var(--ink-soft);
+}
+
+@media (max-width: 1023px) {
+  .spotlight__preview {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .spotlight__stage {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .spotlight__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .spotlight__quick {
+    width: 100%;
+    padding: 13px 20px;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .spotlight__inner {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+    align-items: start;
+  }
+
+  .spotlight__stage {
+    min-height: 560px;
+  }
+
+  .spotlight__preview {
+    width: 150px;
+    height: 194px;
+  }
+
+  .spotlight__card {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    padding: 17px 20px;
+  }
+
+  .spotlight__card-name {
+    font-size: 15px;
+  }
+
+  .spotlight__quick {
+    padding: 16px 26px;
+    font-size: 11px;
+  }
+}

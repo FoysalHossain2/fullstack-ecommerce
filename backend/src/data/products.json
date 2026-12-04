@@ -1,0 +1,586 @@
+[
+  {
+    "name": "Ribbed cotton-blend top",
+    "slug": "ribbed-blend-top",
+    "category": "tops",
+    "audience": "women",
+    "brand": "Zara",
+    "price": 69.99,
+    "compareAt": 89.99,
+    "badge": "-25%",
+    "rating": 4.8,
+    "reviews": 134,
+    "sold": 18,
+    "viewers": 28,
+    "inStock": true,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "soldOutSizes": ["XXL"],
+    "description": "A sustainable ribbed cotton-blend top with a relaxed fit. Made from TENCEL™ lyocell and organic cotton for all-day comfort.",
+    "variants": [
+      {
+        "name": "Beige",
+        "value": "#cbb69b",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ribbed-top-beige",
+        "alt": "Beige ribbed cotton-blend top"
+      },
+      {
+        "name": "Black",
+        "value": "#1b1b1d",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ribbed-top-black",
+        "alt": "Black ribbed cotton-blend top"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "V-neck cotton T-shirt",
+    "slug": "vneck-tshirt",
+    "category": "tops",
+    "audience": "women",
+    "brand": "Nike",
+    "price": 59.99,
+    "compareAt": 74.99,
+    "rating": 4.6,
+    "reviews": 96,
+    "sold": 12,
+    "viewers": 17,
+    "inStock": true,
+    "sizes": ["S", "M", "L", "XL"],
+    "soldOutSizes": [],
+    "description": "A weightless everyday cotton T-shirt with a modern V-neck. Breathable, pre-shrunk, and designed for unrestricted movement.",
+    "variants": [
+      {
+        "name": "Olive",
+        "value": "#7c8468",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/vneck-tshirt-olive",
+        "alt": "Olive green V-neck T-shirt"
+      },
+      {
+        "name": "White",
+        "value": "#f5f5f5",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/vneck-tshirt-white",
+        "alt": "White V-neck T-shirt"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Slim-fit stretch chinos",
+    "slug": "slim-fit-chinos",
+    "category": "bottoms",
+    "audience": "men",
+    "brand": "H&M",
+    "price": 89.99,
+    "compareAt": 119.99,
+    "badge": "Sale",
+    "rating": 4.5,
+    "reviews": 78,
+    "sold": 34,
+    "viewers": 42,
+    "inStock": true,
+    "sizes": ["28", "30", "32", "34", "36"],
+    "soldOutSizes": ["28"],
+    "description": "Tailored slim-fit chinos crafted from stretch twill fabric. A polished look that moves with you from office to evening.",
+    "variants": [
+      {
+        "name": "Navy",
+        "value": "#2c3e6b",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chinos-navy",
+        "alt": "Navy slim-fit chinos"
+      },
+      {
+        "name": "Khaki",
+        "value": "#c3a882",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chinos-khaki",
+        "alt": "Khaki slim-fit chinos"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "High-waist wide-leg trousers",
+    "slug": "highwaist-wide-leg-trousers",
+    "category": "bottoms",
+    "audience": "women",
+    "brand": "Zara",
+    "price": 99.99,
+    "rating": 4.7,
+    "reviews": 61,
+    "sold": 9,
+    "viewers": 54,
+    "inStock": true,
+    "sizes": ["XS", "S", "M", "L"],
+    "soldOutSizes": [],
+    "description": "Effortlessly elegant high-waist wide-leg trousers in fluid crepe fabric. Side pockets and a concealed zip fastening.",
+    "variants": [
+      {
+        "name": "Ecru",
+        "value": "#f0ebe0",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/wide-leg-trousers-ecru",
+        "alt": "Ecru high-waist wide-leg trousers"
+      },
+      {
+        "name": "Charcoal",
+        "value": "#3d3d3d",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/wide-leg-trousers-charcoal",
+        "alt": "Charcoal high-waist wide-leg trousers"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Oversized denim jacket",
+    "slug": "oversized-denim-jacket",
+    "category": "outerwear",
+    "audience": "women",
+    "brand": "Levi's",
+    "price": 149.99,
+    "compareAt": 189.99,
+    "badge": "New",
+    "rating": 4.9,
+    "reviews": 203,
+    "sold": 47,
+    "viewers": 89,
+    "inStock": true,
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "soldOutSizes": ["XS"],
+    "description": "An iconic oversized denim jacket with a vintage wash. Features chest pockets, button cuffs, and a relaxed boxy silhouette.",
+    "variants": [
+      {
+        "name": "Light Wash",
+        "value": "#a8b8cc",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/denim-jacket-light",
+        "alt": "Light wash oversized denim jacket"
+      },
+      {
+        "name": "Dark Wash",
+        "value": "#2e3f5c",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/denim-jacket-dark",
+        "alt": "Dark wash oversized denim jacket"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Wool-blend overcoat",
+    "slug": "wool-blend-overcoat",
+    "category": "outerwear",
+    "audience": "women",
+    "brand": "Mango",
+    "price": 249.99,
+    "compareAt": 319.99,
+    "badge": "-22%",
+    "rating": 4.8,
+    "reviews": 88,
+    "sold": 21,
+    "viewers": 63,
+    "inStock": true,
+    "sizes": ["XS", "S", "M", "L"],
+    "soldOutSizes": ["XS", "S"],
+    "description": "A structured wool-blend overcoat with notched lapels and a double-breasted button closure. Classic winter staple.",
+    "variants": [
+      {
+        "name": "Camel",
+        "value": "#c19a6b",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/overcoat-camel",
+        "alt": "Camel wool-blend overcoat"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/overcoat-black",
+        "alt": "Black wool-blend overcoat"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Leather ankle boots",
+    "slug": "leather-ankle-boots",
+    "category": "shoes",
+    "audience": "women",
+    "brand": "Aldo",
+    "price": 179.99,
+    "compareAt": 219.99,
+    "rating": 4.7,
+    "reviews": 112,
+    "sold": 56,
+    "viewers": 74,
+    "inStock": true,
+    "sizes": ["36", "37", "38", "39", "40", "41"],
+    "soldOutSizes": ["36"],
+    "description": "Genuine leather ankle boots with a block heel and side zip closure. Versatile enough for both casual and smart-casual looks.",
+    "variants": [
+      {
+        "name": "Tan",
+        "value": "#a0714f",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ankle-boots-tan",
+        "alt": "Tan leather ankle boots"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ankle-boots-black",
+        "alt": "Black leather ankle boots"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Chunky platform sneakers",
+    "slug": "chunky-platform-sneakers",
+    "category": "shoes",
+    "audience": "women",
+    "brand": "Nike",
+    "price": 129.99,
+    "compareAt": 159.99,
+    "badge": "Hot",
+    "rating": 4.6,
+    "reviews": 174,
+    "sold": 93,
+    "viewers": 118,
+    "inStock": true,
+    "sizes": ["36", "37", "38", "39", "40", "41", "42"],
+    "soldOutSizes": ["41", "42"],
+    "description": "Bold chunky platform sneakers with a padded collar and ultra-cushioned sole. Street-ready and all-day comfortable.",
+    "variants": [
+      {
+        "name": "White",
+        "value": "#f5f5f5",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/platform-sneakers-white",
+        "alt": "White chunky platform sneakers"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/platform-sneakers-black",
+        "alt": "Black chunky platform sneakers"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Structured tote bag",
+    "slug": "structured-tote-bag",
+    "category": "bags",
+    "audience": "women",
+    "brand": "Mango",
+    "price": 119.99,
+    "compareAt": 149.99,
+    "rating": 4.5,
+    "reviews": 59,
+    "sold": 28,
+    "viewers": 47,
+    "inStock": true,
+    "sizes": ["One Size"],
+    "soldOutSizes": [],
+    "description": "A minimalist structured tote bag in smooth faux leather. Magnetic snap closure, interior zip pocket, and detachable strap.",
+    "variants": [
+      {
+        "name": "Nude",
+        "value": "#d4b896",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/tote-bag-nude",
+        "alt": "Nude structured tote bag"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/tote-bag-black",
+        "alt": "Black structured tote bag"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Mini crossbody bag",
+    "slug": "mini-crossbody-bag",
+    "category": "bags",
+    "audience": "women",
+    "brand": "Zara",
+    "price": 79.99,
+    "badge": "New",
+    "rating": 4.4,
+    "reviews": 43,
+    "sold": 15,
+    "viewers": 38,
+    "inStock": true,
+    "sizes": ["One Size"],
+    "soldOutSizes": [],
+    "description": "Compact mini crossbody bag with an adjustable chain strap and flap closure. Perfect for evenings and weekend outings.",
+    "variants": [
+      {
+        "name": "Burgundy",
+        "value": "#7b2d42",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/crossbody-bag-burgundy",
+        "alt": "Burgundy mini crossbody bag"
+      },
+      {
+        "name": "Beige",
+        "value": "#d4c5a9",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/crossbody-bag-beige",
+        "alt": "Beige mini crossbody bag"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Floral midi dress",
+    "slug": "floral-midi-dress",
+    "category": "dresses",
+    "audience": "women",
+    "brand": "H&M",
+    "price": 109.99,
+    "compareAt": 139.99,
+    "badge": "-21%",
+    "rating": 4.7,
+    "reviews": 148,
+    "sold": 62,
+    "viewers": 95,
+    "inStock": true,
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "soldOutSizes": ["XS"],
+    "description": "A breezy floral midi dress in lightweight viscose. Features a wrap neckline, tie waist belt, and flared skirt.",
+    "variants": [
+      {
+        "name": "Blue Floral",
+        "value": "#5b7fa6",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/midi-dress-blue-floral",
+        "alt": "Blue floral midi dress"
+      },
+      {
+        "name": "Pink Floral",
+        "value": "#d4858a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/midi-dress-pink-floral",
+        "alt": "Pink floral midi dress"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Satin slip dress",
+    "slug": "satin-slip-dress",
+    "category": "dresses",
+    "audience": "women",
+    "brand": "Zara",
+    "price": 129.99,
+    "compareAt": 159.99,
+    "badge": "Sale",
+    "rating": 4.8,
+    "reviews": 91,
+    "sold": 38,
+    "viewers": 71,
+    "inStock": true,
+    "sizes": ["XS", "S", "M", "L"],
+    "soldOutSizes": [],
+    "description": "A luxurious satin slip dress with adjustable spaghetti straps and a bias-cut silhouette. Effortless day-to-night dressing.",
+    "variants": [
+      {
+        "name": "Champagne",
+        "value": "#e8d9b5",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/slip-dress-champagne",
+        "alt": "Champagne satin slip dress"
+      },
+      {
+        "name": "Sage",
+        "value": "#8fa888",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/slip-dress-sage",
+        "alt": "Sage satin slip dress"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Classic oxford shirt",
+    "slug": "classic-oxford-shirt",
+    "category": "tops",
+    "audience": "men",
+    "brand": "Zara",
+    "price": 69.99,
+    "compareAt": 89.99,
+    "badge": "-22%",
+    "rating": 4.6,
+    "reviews": 84,
+    "sold": 26,
+    "viewers": 37,
+    "inStock": true,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "soldOutSizes": ["XXL"],
+    "description": "A button-down oxford woven from long-staple cotton with a crisp collar and single chest pocket. Dressed up or worn open over a tee.",
+    "variants": [
+      {
+        "name": "White",
+        "value": "#f4f4f2",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/oxford-shirt-white",
+        "alt": "White classic oxford shirt"
+      },
+      {
+        "name": "Light Blue",
+        "value": "#a8c4dd",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/oxford-shirt-light-blue",
+        "alt": "Light blue classic oxford shirt"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Merino wool crewneck sweater",
+    "slug": "merino-crewneck-sweater",
+    "category": "knitwear",
+    "audience": "men",
+    "brand": "Adidas",
+    "price": 89.99,
+    "rating": 4.8,
+    "reviews": 96,
+    "sold": 31,
+    "viewers": 45,
+    "inStock": true,
+    "sizes": ["S", "M", "L", "XL"],
+    "soldOutSizes": [],
+    "description": "A fine-gauge merino crewneck with ribbed trims and a clean crew neckline. Warm enough on its own, light enough to layer under a jacket.",
+    "variants": [
+      {
+        "name": "Charcoal",
+        "value": "#3d3d3d",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/merino-crewneck-charcoal",
+        "alt": "Charcoal merino wool crewneck sweater"
+      },
+      {
+        "name": "Navy",
+        "value": "#2c3e6b",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/merino-crewneck-navy",
+        "alt": "Navy merino wool crewneck sweater"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Straight-leg selvedge jeans",
+    "slug": "selvedge-straight-jeans",
+    "category": "bottoms",
+    "audience": "men",
+    "brand": "Nike",
+    "price": 109.99,
+    "compareAt": 139.99,
+    "badge": "New",
+    "rating": 4.7,
+    "reviews": 118,
+    "sold": 41,
+    "viewers": 66,
+    "inStock": true,
+    "sizes": ["30", "32", "34", "36"],
+    "soldOutSizes": ["30"],
+    "description": "Rigid selvedge denim cut straight through the leg with a mid rise. Breaks in beautifully and keeps its shape season after season.",
+    "variants": [
+      {
+        "name": "Indigo",
+        "value": "#2e3f5c",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/selvedge-jeans-indigo",
+        "alt": "Indigo straight-leg selvedge jeans"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/selvedge-jeans-black",
+        "alt": "Black straight-leg selvedge jeans"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Quilted bomber jacket",
+    "slug": "quilted-bomber-jacket",
+    "category": "outerwear",
+    "audience": "men",
+    "brand": "Gucci",
+    "price": 219.99,
+    "compareAt": 279.99,
+    "badge": "-21%",
+    "rating": 4.8,
+    "reviews": 57,
+    "sold": 12,
+    "viewers": 29,
+    "inStock": true,
+    "sizes": ["M", "L", "XL", "XXL"],
+    "soldOutSizes": [],
+    "description": "A diamond-quilted bomber with ribbed cuffs and hem. Lightweight insulation that packs down easily for transitional weather.",
+    "variants": [
+      {
+        "name": "Olive",
+        "value": "#7c8468",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/bomber-jacket-olive",
+        "alt": "Olive quilted bomber jacket"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/bomber-jacket-black",
+        "alt": "Black quilted bomber jacket"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Leather penny loafers",
+    "slug": "leather-penny-loafers",
+    "category": "shoes",
+    "audience": "men",
+    "brand": "Hermes",
+    "price": 189.99,
+    "rating": 4.6,
+    "reviews": 45,
+    "sold": 18,
+    "viewers": 33,
+    "inStock": true,
+    "sizes": ["40", "41", "42", "43", "44", "45"],
+    "soldOutSizes": ["45"],
+    "description": "Hand-finished loafers in polished leather with a classic penny strap and leather sole. A quiet staple for tailored and casual looks alike.",
+    "variants": [
+      {
+        "name": "Tan",
+        "value": "#a0714f",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/penny-loafers-tan",
+        "alt": "Tan leather penny loafers"
+      },
+      {
+        "name": "Black",
+        "value": "#1a1a1a",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/penny-loafers-black",
+        "alt": "Black leather penny loafers"
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Suede Chelsea boots",
+    "slug": "suede-chelsea-boots",
+    "category": "shoes",
+    "audience": "men",
+    "brand": "Louis Vuitton",
+    "price": 239.99,
+    "compareAt": 299.99,
+    "badge": "Sale",
+    "rating": 4.9,
+    "reviews": 72,
+    "sold": 23,
+    "viewers": 51,
+    "inStock": true,
+    "sizes": ["40", "41", "42", "43", "44", "45"],
+    "soldOutSizes": [],
+    "description": "Chelsea boots in soft suede with elastic side panels and a stacked heel. A streamlined silhouette that works with jeans or tailored trousers.",
+    "variants": [
+      {
+        "name": "Brown",
+        "value": "#8a5a3b",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chelsea-boots-brown",
+        "alt": "Brown suede Chelsea boots"
+      },
+      {
+        "name": "Sand",
+        "value": "#d4b896",
+        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chelsea-boots-sand",
+        "alt": "Sand suede Chelsea boots"
+      }
+    ],
+    "isActive": true
+  }
+]

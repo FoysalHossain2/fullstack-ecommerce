@@ -1,0 +1,51 @@
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import { randomUUID } from "node:crypto";
+import express, { type Express } from "express";
+import helmet from "helmet";
+import { pinoHttp } from "pino-http";
+import type { Env } from "./config/env.js";
+import { logger } from "./config/logger.js";
+import { API_PREFIX } from "./constants.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { notFound } from "./middlewares/notFound.js";
+import { apiLimiter } from "./middlewares/rateLimit.js";
+import authRoutes from "./routes/auth.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import healthRoutes from "./routes/health.routes.js";
+import orderRoutes from "./routes/order.routes.js";
+import uploadRoutes from "./routes/upload.routes.js";
+
+export function createApp(config: Pick<Env, "CLIENT_ORIGINS">): Express {
+  const app = express();
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1); // behind Render/Railway/Fly proxy; adjust to your hosting
+
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (req, res) => {
+        const incoming = req.headers["x-request-id"];
+        const id = typeof incoming === "string" && incoming.length <= 64 ? incoming : `req_${randomUUID()}`;
+        res.setHeader("X-Request-Id", id);
+        return id;
+      },
+    }),
+  );
+  app.use(helmet());
+  app.use(cors({ origin: config.CLIENT_ORIGINS, credentials: true }));
+  app.use(express.json({ limit: "1mb" }));
+  app.use(cookieParser());
+
+  app.use("/health", healthRoutes);
+
+  app.use(API_PREFIX, apiLimiter);
+  app.use(`${API_PREFIX}/auth`, authRoutes);
+  app.use(`${API_PREFIX}/products`, productRoutes);
+  app.use(`${API_PREFIX}/orders`, orderRoutes);
+  app.use(`${API_PREFIX}/uploads`, uploadRoutes);
+
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}

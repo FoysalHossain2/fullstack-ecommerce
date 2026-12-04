@@ -1,0 +1,22 @@
+import { createBrowserRouter } from 'react-router-dom';
+import SiteLayout from '@/layouts/SiteLayout';
+import HomePage from '@/pages/HomePage';
+import ShopPage from '@/pages/ShopPage';
+import WomenPage from '@/pages/WomenPage';
+import MenPage from '@/pages/MenPage';
+import NotFoundPage from '@/pages/NotFoundPage';
+
+/** Route table — one layout instance, pages rendered through its <Outlet />. */
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <SiteLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'shop', element: <ShopPage /> },
+      { path: 'women', element: <WomenPage /> },
+      { path: 'men', element: <MenPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]);
