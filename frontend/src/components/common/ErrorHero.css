@@ -1,0 +1,196 @@
+/* Fallback hero (404 / server error) — oversized numerals with the robot mascot
+   on top of them, stacked on small screens and split into two columns from
+   1024px up. Mobile-first. */
+
+.eh {
+  background: var(--surface);
+}
+
+.eh__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-block: 56px;
+}
+
+.eh__art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.eh__eyebrow {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.eh__code {
+  margin-top: 6px;
+  font-size: 124px;
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+  color: #1f2733;
+  user-select: none;
+}
+
+/* The art is a square PNG with its own padding, so a nudge up tucks the robot
+   closer to the numerals without clipping the shadow. */
+.eh__robot {
+  width: 100%;
+  height: auto;
+  margin-top: -2%;
+  pointer-events: none;
+}
+
+.eh__copy {
+  max-width: 420px;
+  text-align: center;
+}
+
+/* Hidden on small screens — the art above already says "Oops!". It is the
+   decorative echo of the h1, so removing it from view costs nothing. */
+.eh__title {
+  display: none;
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.eh__lead {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.eh__text {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted-2);
+}
+
+.eh__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.eh__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.eh__cta:hover {
+  background: var(--ink-soft);
+}
+
+.eh__link {
+  font-size: 13.5px;
+  color: var(--muted-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.eh__link:hover {
+  color: var(--brand);
+}
+
+@media (min-width: 600px) {
+  .eh__inner {
+    gap: 40px;
+    padding-block: 72px;
+  }
+
+  .eh__art {
+    max-width: 400px;
+  }
+
+  .eh__eyebrow {
+    font-size: 34px;
+  }
+
+  .eh__code {
+    font-size: 156px;
+  }
+
+  .eh__lead {
+    font-size: 26px;
+  }
+
+  .eh__text {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .eh__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(56px, 6vw, 110px);
+    padding-block: clamp(72px, 8vw, 116px);
+  }
+
+  .eh__art {
+    flex: 0 1 400px;
+    max-width: 400px;
+  }
+
+  .eh__eyebrow {
+    font-size: clamp(32px, 2.6vw, 40px);
+  }
+
+  .eh__code {
+    font-size: clamp(150px, 13vw, 186px);
+  }
+
+  .eh__copy {
+    flex: 0 1 440px;
+    max-width: 440px;
+    text-align: left;
+  }
+
+  .eh__title {
+    display: block;
+    margin-bottom: clamp(22px, 2.4vw, 34px);
+    font-size: clamp(64px, 6.2vw, 92px);
+  }
+
+  .eh__lead {
+    font-size: clamp(26px, 2.4vw, 32px);
+  }
+
+  .eh__text {
+    margin-top: 14px;
+    font-size: 15.5px;
+    max-width: 40ch;
+  }
+
+  .eh__actions {
+    align-items: flex-start;
+  }
+}

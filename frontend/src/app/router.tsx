@@ -5,12 +5,14 @@ import ShopPage from '@/pages/ShopPage';
 import WomenPage from '@/pages/WomenPage';
 import MenPage from '@/pages/MenPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import ServerErrorPage from '@/pages/ServerErrorPage';
 
 /** Route table — one layout instance, pages rendered through its <Outlet />. */
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <SiteLayout />,
+    errorElement: <ServerErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'shop', element: <ShopPage /> },

@@ -1,13 +1,24 @@
+import { useQueryClient } from '@tanstack/react-query';
+import ErrorHero from './ErrorHero';
+
 export interface ErrorStateProps {
   message?: string;
 }
 
-/** Neutral error fallback shown when the content API fails. */
-export function ErrorState({ message = 'We could not load this page. Please try again.' }: ErrorStateProps) {
+/** Shown when the content API fails — the same hero as the 404, plus a retry. */
+export function ErrorState({
+  message = 'We could not load this page right now. Please check your connection and try again.',
+}: ErrorStateProps) {
+  const queryClient = useQueryClient();
+
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-2 px-6 text-center">
-      <p className="text-[15px] font-medium text-ink">Something went wrong</p>
-      <p className="max-w-sm text-[13px] text-muted-2">{message}</p>
-    </div>
+    <ErrorHero
+      code="500"
+      lead="Something Went Wrong."
+      message={message}
+      onRetry={() => {
+        void queryClient.invalidateQueries();
+      }}
+    />
   );
 }
