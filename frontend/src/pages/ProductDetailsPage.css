@@ -1,0 +1,60 @@
+/* Product details page — CTA colours sampled from the storefront reference and
+   the pointer-tracking zoom used on the main product shot. */
+
+/* Add to cart pill: #181818, hover deepens to pure black. */
+.pdp-cart-btn {
+  background: #181818;
+  color: #fff;
+}
+
+.pdp-cart-btn:hover:not(:disabled),
+.pdp-cart-btn:focus-visible:not(:disabled) {
+  background: #000;
+}
+
+/* Buy it now pill: #e43131, hover deepens slightly. */
+.pdp-buy-btn {
+  background: #e43131;
+  color: #fff;
+}
+
+.pdp-buy-btn:hover:not(:disabled),
+.pdp-buy-btn:focus-visible:not(:disabled) {
+  background: #cc2c2c;
+}
+
+/* Main stage image — scales up from wherever the pointer sits. */
+.pdp-frame__img {
+  transform-origin: 50% 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Only real pointers get the lens; touch screens tap through to the lightbox. */
+@media (hover: hover) and (pointer: fine) {
+  .pdp-frame:hover .pdp-frame__img {
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp-frame:hover .pdp-frame__img {
+    transform: none;
+  }
+}
+
+/* Thumbnail rail scrolls on shorter screens so it lines up with the stage. */
+.pdp-thumbs {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d9dd transparent;
+}
+
+.pdp-thumbs::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.pdp-thumbs::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d9d9dd;
+}

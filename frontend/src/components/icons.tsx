@@ -203,6 +203,15 @@ export function EyeIcon({ size = 18, strokeWidth = 1.8, ...props }: IconProps) {
   );
 }
 
+export function ZoomInIcon({ size = 16, strokeWidth = 1.8, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>
+      <circle cx="10.8" cy="10.8" r="6.6" />
+      <path d="m15.7 15.7 4.4 4.4M8.4 10.8h4.8M10.8 8.4v4.8" />
+    </svg>
+  );
+}
+
 export function CompareIcon({ size = 18, strokeWidth = 1.8, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>

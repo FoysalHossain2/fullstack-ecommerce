@@ -4,6 +4,7 @@ import HomePage from '@/pages/HomePage';
 import ShopPage from '@/pages/ShopPage';
 import WomenPage from '@/pages/WomenPage';
 import MenPage from '@/pages/MenPage';
+import ProductDetailsPage from '@/pages/ProductDetailsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import ServerErrorPage from '@/pages/ServerErrorPage';
 
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: 'shop', element: <ShopPage /> },
       { path: 'women', element: <WomenPage /> },
       { path: 'men', element: <MenPage /> },
+      { path: 'product/:id', element: <ProductDetailsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

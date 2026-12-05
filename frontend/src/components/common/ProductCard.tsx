@@ -19,9 +19,11 @@ export interface ProductCardProps {
   /** Colour variants; the first one is active until a swatch is picked. */
   variants: ProductVariant[];
   layout?: 'grid' | 'list';
-  /** Opens the item — quick view today, a product page later. */
+  /** Opens the product detail page. */
   onOpen?: (variantIndex: number) => void;
-  /** Hands the active variant to the cart; falls back to `onOpen`. */
+  /** Opens the quick view drawer (eye icon). Falls back to `onOpen`. */
+  onQuickView?: (variantIndex: number) => void;
+  /** Hands the active variant to the cart; falls back to `onQuickView` / `onOpen`. */
   onAddToCart?: (variantIndex: number) => void;
 }
 
@@ -45,6 +47,7 @@ export default function ProductCard({
   variants,
   layout = 'grid',
   onOpen,
+  onQuickView,
   onAddToCart,
 }: ProductCardProps) {
   const [variantIndex, setVariantIndex] = useState(0);
@@ -56,7 +59,8 @@ export default function ProductCard({
   if (!variant) return null;
 
   const open = () => onOpen?.(variantIndex);
-  const addToCart = () => (onAddToCart ?? onOpen)?.(variantIndex);
+  const quickView = () => (onQuickView ?? onOpen)?.(variantIndex);
+  const addToCart = () => (onAddToCart ?? onQuickView ?? onOpen)?.(variantIndex);
 
   const media = (
     <>
@@ -67,9 +71,8 @@ export default function ProductCard({
       )}
       {!inStock && (
         <span
-          className={`absolute left-2.5 z-[2] rounded-full bg-ink px-2 py-0.5 text-[10.5px] leading-normal font-semibold tracking-[0.08em] text-white uppercase sm:left-3 ${
-            badge ? 'top-9 sm:top-10' : 'top-2.5 sm:top-3'
-          }`}
+          className={`absolute left-2.5 z-[2] rounded-full bg-ink px-2 py-0.5 text-[10.5px] leading-normal font-semibold tracking-[0.08em] text-white uppercase sm:left-3 ${badge ? 'top-9 sm:top-10' : 'top-2.5 sm:top-3'
+            }`}
         >
           Sold out
         </span>
@@ -144,7 +147,7 @@ export default function ProductCard({
               </button>
               <button
                 type="button"
-                onClick={open}
+                onClick={quickView}
                 aria-label={`Quick view ${name}`}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink"
               >
@@ -181,9 +184,9 @@ export default function ProductCard({
           >
             <CompareIcon size={17} />
           </button>
-          <button type="button" onClick={open} aria-label={`Quick view ${name}`} className={actionClass}>
-            <EyeIcon size={17} />
-          </button>
+            <button type="button" onClick={quickView} aria-label={`Quick view ${name}`} className={actionClass}>
+              <EyeIcon size={17} />
+            </button>
         </div>
 
         <button

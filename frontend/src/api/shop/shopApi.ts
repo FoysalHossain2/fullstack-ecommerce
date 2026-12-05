@@ -61,6 +61,7 @@ interface BackendResponse {
 function toShopProduct(p: BackendProduct): ShopProduct {
   return {
     id: p.id ?? p._id,
+    slug: p.slug,
     name: p.name,
     category: p.category,
     ...(p.audience ? { audience: p.audience } : {}),
@@ -129,4 +130,23 @@ export async function fetchShopContent(): Promise<ShopContent> {
     categoryLabels: staticContent.categoryLabels,
     productsPerPage: staticContent.productsPerPage,
   };
+}
+
+/**
+ * Fetches a single product by slug (or id) from the backend API, falling back
+ * to the full shop listing when an id is passed instead of a slug.
+ */
+export async function fetchProductBySlugOrId(idOrSlug: string): Promise<ShopProduct | null> {
+  const res = await fetch(`/api/v1/products/${encodeURIComponent(idOrSlug)}`);
+  if (res.ok) {
+    const json: { data?: BackendProduct } = await res.json();
+    if (json.data) return toShopProduct(json.data);
+  }
+
+  const shop = await fetchShopContent();
+  return (
+    shop.products.find(
+      (product) => product.id === idOrSlug || product.slug === idOrSlug,
+    ) ?? null
+  );
 }

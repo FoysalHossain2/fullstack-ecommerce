@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import ProductCard from '../common/ProductCard';
 import type { ShopProduct, ShopView } from '@/api/content/types';
 
@@ -8,11 +9,19 @@ export interface ShopProductCardProps {
 }
 
 /**
- * Shop adapter for the shared product card. The card itself stays product-shape
- * agnostic; here every action (open, add to cart) routes to the quick view.
+ * Shop adapter for the shared product card. Clicking the eye icon opens the
+ * right-side Quick View drawer; clicking the card navigates to the product
+ * details page.
  */
 export default function ShopProductCard({ product, view = 'grid', onQuickView }: ShopProductCardProps) {
-  const open = (variantIndex: number) => onQuickView(product, variantIndex);
+  const navigate = useNavigate();
+  const quickView = (variantIndex: number) => onQuickView(product, variantIndex);
+  const openDetails = (variantIndex: number) => {
+    const slugOrId = product.slug ?? product.id;
+    navigate(`/product/${encodeURIComponent(slugOrId)}`, {
+      state: { variantIndex },
+    });
+  };
 
   return (
     <ProductCard
@@ -26,8 +35,9 @@ export default function ShopProductCard({ product, view = 'grid', onQuickView }:
       description={product.description}
       variants={product.variants}
       layout={view}
-      onOpen={open}
-      onAddToCart={open}
+      onOpen={openDetails}
+      onQuickView={quickView}
+      onAddToCart={quickView}
     />
   );
 }

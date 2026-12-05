@@ -179,6 +179,7 @@ export type ProductAudience = 'women' | 'men' | 'unisex';
 
 export interface ShopProduct {
   id: string;
+  slug?: string;
   name: string;
   category: string;
   audience?: ProductAudience;
