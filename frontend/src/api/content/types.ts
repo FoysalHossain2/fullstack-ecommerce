@@ -169,6 +169,9 @@ export interface ProductVariant {
   value: string;
   image: string;
   alt: string;
+  /** Optional second shot (usually the back view) crossfaded in on card hover. */
+  hoverImage?: string;
+  hoverAlt?: string;
 }
 
 /** Who a product is cut for — drives the audience-scoped Women/Men pages. */

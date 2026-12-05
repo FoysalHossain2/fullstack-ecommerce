@@ -1,8 +1,8 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { randomUUID } from "node:crypto";
-import express, { type Express } from "express";
-import helmet from "helmet";
+import express, { type Express, type RequestHandler } from "express";
+import helmetModule, { type HelmetOptions } from "helmet";
 import { pinoHttp } from "pino-http";
 import type { Env } from "./config/env.js";
 import { logger } from "./config/logger.js";
@@ -15,6 +15,14 @@ import productRoutes from "./routes/product.routes.js";
 import healthRoutes from "./routes/health.routes.js";
 import orderRoutes from "./routes/order.routes.js";
 import uploadRoutes from "./routes/upload.routes.js";
+
+// helmet 8 ships separate CJS/ESM declarations without a "types" export
+// condition. Builders that resolve the CJS declaration (Vercel's type check)
+// type the default import as the module namespace instead of the callable
+// factory, so restore the call signature explicitly.
+const helmet = helmetModule as unknown as (
+  options?: Readonly<HelmetOptions>,
+) => RequestHandler;
 
 export function createApp(config: Pick<Env, "CLIENT_ORIGINS">): Express {
   const app = express();

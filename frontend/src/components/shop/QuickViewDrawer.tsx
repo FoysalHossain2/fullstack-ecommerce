@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CloseIcon, CompareIcon, EyeIcon, HeartIcon, MinusIcon, PlusIcon } from '../icons';
 import { RatingStars } from '../common/RatingStars';
@@ -7,6 +7,32 @@ import { formatMoney } from '@/lib/format';
 import type { ShopProduct } from '@/api/content/types';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+interface GalleryShot {
+  key: string;
+  src: string;
+  alt: string;
+  variantIndex: number;
+}
+
+/** Every photo the catalogue knows about, stacked top to bottom in the gallery. */
+function buildGallery(product: ShopProduct): GalleryShot[] {
+  const shots: GalleryShot[] = [];
+  const seen = new Set<string>();
+
+  const push = (src: string, alt: string, variantIndex: number) => {
+    if (seen.has(src)) return;
+    seen.add(src);
+    shots.push({ key: `${variantIndex}-${shots.length}`, src, alt, variantIndex });
+  };
+
+  product.variants.forEach((variant, index) => {
+    push(variant.image, variant.alt, index);
+    if (variant.hoverImage) push(variant.hoverImage, variant.hoverAlt ?? variant.alt, index);
+  });
+
+  return shots;
+}
 
 interface QuickViewContentProps {
   product: ShopProduct;
@@ -28,8 +54,25 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
   const [wished, setWished] = useState(false);
   const [compared, setCompared] = useState(false);
 
+  const galleryRef = useRef<HTMLDivElement>(null);
   const variant = product.variants[variantIndex] ?? product.variants[0];
   const total = product.price * quantity;
+  const gallery = useMemo(() => buildGallery(product), [product]);
+
+  const discount =
+    product.badge ??
+    (product.compareAt ? `-${Math.round((1 - product.price / product.compareAt) * 100)}%` : undefined);
+
+  /** Pick a colour and bring its photo to the top of the scrolling gallery. */
+  const selectVariant = (index: number) => {
+    setVariantIndex(index);
+
+    const galleryEl = galleryRef.current;
+    const target = galleryEl?.querySelector<HTMLElement>(`[data-variant="${index}"]`);
+    if (galleryEl && target) {
+      galleryEl.scrollTo({ top: target.offsetTop - 8, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     if (!added) return undefined;
@@ -39,7 +82,7 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
 
   return (
     <>
-      <div className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-white/95 px-5 py-4 backdrop-blur-sm sm:px-7">
+      <div className="flex shrink-0 items-center justify-between gap-4 px-5 py-4 sm:px-7">
         <p className="text-[17px] font-medium text-ink">Quick View</p>
         <button
           type="button"
@@ -51,45 +94,45 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
         </button>
       </div>
 
-      <div className="grid gap-6 px-5 pb-9 sm:px-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-7">
-        <div className="flex flex-col gap-3">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-stage">
-            {product.badge && (
-              <span className="absolute top-3 left-3 z-10 rounded-full bg-brand px-2.5 py-1 text-[11px] leading-normal font-semibold text-white">
-                {product.badge}
-              </span>
-            )}
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                key={variant.name}
-                src={variant.image}
-                alt={variant.alt}
-                draggable="false"
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: EASE }}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </AnimatePresence>
-          </div>
+      <div className="grid min-h-0 flex-1 gap-6 px-5 pb-9 sm:px-7 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:grid-rows-[minmax(0,1fr)] md:gap-8 md:overflow-hidden">
+        {/* Gallery: one photo per variant (plus its hover shot), stacked and scrollable. */}
+        <div
+          ref={galleryRef}
+          className="relative flex flex-col gap-3 md:h-full md:overflow-y-auto md:overscroll-contain md:pr-1"
+        >
+          {gallery.map((shot) => {
+            const active = shot.variantIndex === variantIndex;
 
-          {product.variants.map((item, index) =>
-            index === variantIndex ? null : (
+            return (
               <button
-                key={item.name}
+                key={shot.key}
                 type="button"
-                onClick={() => setVariantIndex(index)}
-                aria-label={`Show ${item.name}`}
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-[6px] bg-stage"
+                data-variant={shot.variantIndex}
+                onClick={() => selectVariant(shot.variantIndex)}
+                aria-label={`Show ${product.variants[shot.variantIndex]?.name ?? product.name}`}
+                aria-current={active || undefined}
+                className={`relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[6px] bg-stage transition-opacity ${
+                  active ? 'block' : 'hidden md:block'
+                }`}
               >
-                <img src={item.image} alt={item.alt} draggable="false" className="h-full w-full object-cover" />
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  draggable="false"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                {active && product.badge && (
+                  <span className="absolute top-3 left-3 z-10 rounded-full bg-brand px-2.5 py-1 text-[11px] leading-normal font-semibold text-white">
+                    {product.badge}
+                  </span>
+                )}
               </button>
-            ),
-          )}
+            );
+          })}
         </div>
 
-        <div>
+        <div className="md:h-full md:overflow-y-auto md:overscroll-contain md:pr-1">
           <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-2 uppercase">
             {categoryLabels[product.category] ?? 'Clothing'}
           </p>
@@ -108,7 +151,18 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
             <span>{product.sold} sold in last 32 hours</span>
           </div>
 
-          <p className="mt-4 text-[22px] font-medium text-ink">{formatMoney(product.price)}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <p className="text-[22px] font-medium text-ink">{formatMoney(product.price)}</p>
+            {product.compareAt !== undefined && (
+              <p className="text-[15px] font-normal text-muted line-through">{formatMoney(product.compareAt)}</p>
+            )}
+            {discount && (
+              <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] leading-normal font-semibold text-white">
+                {discount}
+              </span>
+            )}
+          </div>
+
           <p className="mt-3 text-[13.5px] leading-[1.65] text-muted-2">{product.description}</p>
 
           <p className="mt-3.5 flex items-center gap-2 text-[13.5px] text-ink-soft">
@@ -128,8 +182,8 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
               productName={product.name}
               variants={product.variants}
               activeIndex={variantIndex}
-              onSelect={setVariantIndex}
-              sizeClassName="h-[26px] w-[26px]"
+              onSelect={selectVariant}
+              sizeClassName="h-[28px] w-[28px]"
             />
           </div>
 
@@ -195,9 +249,10 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
             <button
               type="button"
               onClick={() => setAdded(true)}
-              className="h-11 flex-1 rounded-full bg-ink px-5 text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-ink-soft"
+              disabled={!product.inStock}
+              className="h-11 flex-1 rounded-full bg-ink px-5 text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {added ? 'Added to cart' : `Add to cart - ${formatMoney(total)}`}
+              {product.inStock ? (added ? 'Added to cart' : `Add to cart - ${formatMoney(total)}`) : 'Sold out'}
             </button>
             <button
               type="button"
@@ -225,7 +280,8 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
 
           <button
             type="button"
-            className="mt-3 h-11 w-full rounded-full bg-brand px-5 text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#c52825]"
+            disabled={!product.inStock}
+            className="mt-3 h-11 w-full rounded-full bg-brand px-5 text-[11.5px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#c52825] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Buy it now
           </button>
@@ -286,7 +342,7 @@ export default function QuickViewDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.42, ease: EASE }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-[560px] flex-col overflow-y-auto overscroll-contain bg-white shadow-[-20px_0_60px_rgba(20,20,30,0.18)] md:max-w-[880px]"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[560px] flex-col overflow-y-auto overscroll-contain bg-white shadow-[-20px_0_60px_rgba(20,20,30,0.18)] md:max-w-[880px] md:overflow-hidden"
           >
             <QuickViewContent
               key={`${product.id}-${initialVariantIndex}`}
