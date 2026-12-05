@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import TopBar from './TopBar';
 import SearchBar, { type SearchPayload } from './SearchBar';
 import MainNav from './MainNav';
-import { CartIcon, HeartIcon, PhoneIcon } from '../icons';
+import AuthModal from './AuthModal';
+import { CartIcon, HeartIcon, PhoneIcon, UserIcon } from '../icons';
 import type { AnchorLink, NavItem, PhoneLink } from '@/api/content/types';
 import './Header.css';
 
@@ -27,6 +29,8 @@ export default function Header({
   cart,
   onSearch,
 }: HeaderProps) {
+  const [authOpen, setAuthOpen] = useState(false);
+
   return (
     <>
       {/* MainNav sits outside <header> so its sticky positioning is not clipped
@@ -55,6 +59,15 @@ export default function Header({
               <a className="icon-btn" href="#wishlist" aria-label="View wishlist">
                 <HeartIcon size={19} />
               </a>
+              <button
+                type="button"
+                className="icon-btn header-account"
+                onClick={() => setAuthOpen(true)}
+                aria-label="Log in or register"
+                aria-haspopup="dialog"
+              >
+                <UserIcon size={19} />
+              </button>
 
               <span className="header-tools__divider" aria-hidden="true" />
 
@@ -74,6 +87,8 @@ export default function Header({
       </header>
 
       <MainNav items={nav} />
+
+      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </>
   );
 }

@@ -223,6 +223,11 @@
   background: var(--line);
 }
 
+/* Account lives beside the wishlist so sign in stays one click away. */
+.header-account {
+  color: var(--ink);
+}
+
 .header-cart {
   display: flex;
   align-items: center;
@@ -483,6 +488,12 @@
   .icon-btn,
   .header-tools__divider {
     display: none;
+  }
+
+  /* Keep the account button reachable on phones even though the other quick
+     actions collapse into the cart. */
+  .icon-btn.header-account {
+    display: grid;
   }
 
   .search {

@@ -317,6 +317,46 @@ export function KeyIcon({ size = 30, strokeWidth = 1.3, ...props }: IconProps) {
   );
 }
 
+export function UserIcon({ size = 20, strokeWidth = 1.7, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>
+      <circle cx="12" cy="8.2" r="3.9" />
+      <path d="M4.6 20.2a7.4 7.4 0 0 1 14.8 0" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon({ size = 18, strokeWidth = 1.8, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>
+      <path d="M3 3.6 21 20.4" />
+      <path d="M10.2 6a9.6 9.6 0 0 1 1.8-.16c6 0 9.4 6.16 9.4 6.16a16.6 16.6 0 0 1-2.7 3.4M6.2 8.1A16.9 16.9 0 0 0 2.6 12s3.4 6.16 9.4 6.16a9.7 9.7 0 0 0 3.6-.68" />
+      <path d="M10.1 10.2a2.9 2.9 0 0 0 3.9 4.1" />
+    </svg>
+  );
+}
+
+/** Brand marks keep their own brand colours, so they skip the shared stroke props. */
+export function GoogleIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" {...props}>
+      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.86c2.26-2.09 3.56-5.17 3.56-8.87Z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24Z" />
+      <path fill="#FBBC05" d="M5.27 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.09Z" />
+      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.7 0 3.99 2.47 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75Z" />
+    </svg>
+  );
+}
+
+export function FacebookIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" {...props}>
+      <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3 1.79-4.66 4.52-4.66 1.31 0 2.67.23 2.67.23v2.94h-1.5c-1.48 0-1.94.92-1.94 1.85V12h3.3l-.53 3.47h-2.77v8.38A12 12 0 0 0 24 12Z" />
+      <path fill="#fff" d="m16.87 15.47.53-3.47h-3.3V9.72c0-.94.46-1.85 1.94-1.85h1.5V4.93s-1.36-.23-2.67-.23c-2.73 0-4.52 1.66-4.52 4.66V12H7.08v3.47h3.04v8.38a12.07 12.07 0 0 0 3.75 0v-8.38h3Z" />
+    </svg>
+  );
+}
+
 export function SupportIcon({ size = 30, strokeWidth = 1.3, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>
