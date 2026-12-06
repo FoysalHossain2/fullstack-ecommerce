@@ -8,6 +8,16 @@ export interface UploadResult {
   publicId: string;  // Cloudinary public_id (needed for deletion)
 }
 
+export interface UploadOptions {
+  /**
+   * Deterministic public_id inside CLOUDINARY_UPLOAD_FOLDER. When omitted the
+   * uploader generates a unique name.
+   */
+  publicId?: string;
+  /** Replace an asset that already uses the same public_id (default: true). */
+  overwrite?: boolean;
+}
+
 /**
  * Uploads a file buffer to Cloudinary.
  * Returns the secure URL and public_id.
@@ -15,8 +25,10 @@ export interface UploadResult {
 export async function uploadImage(
   buffer: Buffer,
   originalName: string,
+  options: UploadOptions = {},
 ): Promise<UploadResult> {
   const { CLOUDINARY_UPLOAD_FOLDER } = getEnv();
+  const { publicId, overwrite = true } = options;
 
   return new Promise<UploadResult>((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
@@ -24,10 +36,12 @@ export async function uploadImage(
         folder: CLOUDINARY_UPLOAD_FOLDER,
         resource_type: "image",
         use_filename: false,
-        unique_filename: true,
-        overwrite: false,
+        unique_filename: publicId === undefined,
+        overwrite: publicId === undefined ? false : overwrite,
+        invalidate: true,
         // Auto-quality and format for optimal delivery
         transformation: [{ quality: "auto", fetch_format: "auto" }],
+        ...(publicId === undefined ? {} : { public_id: publicId }),
       },
       (error, result?: UploadApiResponse) => {
         if (error) return reject(error);

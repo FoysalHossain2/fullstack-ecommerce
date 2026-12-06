@@ -20,13 +20,13 @@
       {
         "name": "Beige",
         "value": "#cbb69b",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ribbed-top-beige",
+        "image": "/static/products/ribbed-top-beige.png",
         "alt": "Beige ribbed cotton-blend top"
       },
       {
         "name": "Black",
         "value": "#1b1b1d",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ribbed-top-black",
+        "image": "/static/products/ribbed-top-black.png",
         "alt": "Black ribbed cotton-blend top"
       }
     ],
@@ -52,13 +52,13 @@
       {
         "name": "Olive",
         "value": "#7c8468",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/vneck-tshirt-olive",
+        "image": "/static/products/vneck-tshirt-olive.png",
         "alt": "Olive green V-neck T-shirt"
       },
       {
         "name": "White",
         "value": "#f5f5f5",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/vneck-tshirt-white",
+        "image": "/static/products/vneck-tshirt-olive.png",
         "alt": "White V-neck T-shirt"
       }
     ],
@@ -85,13 +85,13 @@
       {
         "name": "Navy",
         "value": "#2c3e6b",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chinos-navy",
+        "image": "/static/products/slim-fit-chinos.png",
         "alt": "Navy slim-fit chinos"
       },
       {
         "name": "Khaki",
         "value": "#c3a882",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chinos-khaki",
+        "image": "/static/products/slim-fit-chinos.png",
         "alt": "Khaki slim-fit chinos"
       }
     ],
@@ -116,13 +116,13 @@
       {
         "name": "Ecru",
         "value": "#f0ebe0",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/wide-leg-trousers-ecru",
+        "image": "/static/products/crop-skinny-pants.png",
         "alt": "Ecru high-waist wide-leg trousers"
       },
       {
         "name": "Charcoal",
         "value": "#3d3d3d",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/wide-leg-trousers-charcoal",
+        "image": "/static/products/leather-trousers.png",
         "alt": "Charcoal high-waist wide-leg trousers"
       }
     ],
@@ -149,13 +149,13 @@
       {
         "name": "Light Wash",
         "value": "#a8b8cc",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/denim-jacket-light",
+        "image": "/static/products/denim-jacket.png",
         "alt": "Light wash oversized denim jacket"
       },
       {
         "name": "Dark Wash",
         "value": "#2e3f5c",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/denim-jacket-dark",
+        "image": "/static/products/denim-jacket.png",
         "alt": "Dark wash oversized denim jacket"
       }
     ],
@@ -182,13 +182,13 @@
       {
         "name": "Camel",
         "value": "#c19a6b",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/overcoat-camel",
+        "image": "/static/products/trench-coat.png",
         "alt": "Camel wool-blend overcoat"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/overcoat-black",
+        "image": "/static/products/trench-coat.png",
         "alt": "Black wool-blend overcoat"
       }
     ],
@@ -214,13 +214,13 @@
       {
         "name": "Tan",
         "value": "#a0714f",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ankle-boots-tan",
+        "image": "/static/products/ankle-boots.png",
         "alt": "Tan leather ankle boots"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/ankle-boots-black",
+        "image": "/static/products/ankle-boots.png",
         "alt": "Black leather ankle boots"
       }
     ],
@@ -247,13 +247,13 @@
       {
         "name": "White",
         "value": "#f5f5f5",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/platform-sneakers-white",
+        "image": "/static/products/platform-sneakers.png",
         "alt": "White chunky platform sneakers"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/platform-sneakers-black",
+        "image": "/static/products/platform-sneakers.png",
         "alt": "Black chunky platform sneakers"
       }
     ],
@@ -279,13 +279,13 @@
       {
         "name": "Nude",
         "value": "#d4b896",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/tote-bag-nude",
+        "image": "/static/products/tote-bag.png",
         "alt": "Nude structured tote bag"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/tote-bag-black",
+        "image": "/static/products/tote-bag.png",
         "alt": "Black structured tote bag"
       }
     ],
@@ -311,13 +311,13 @@
       {
         "name": "Burgundy",
         "value": "#7b2d42",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/crossbody-bag-burgundy",
+        "image": "/static/products/crossbody-bag.png",
         "alt": "Burgundy mini crossbody bag"
       },
       {
         "name": "Beige",
         "value": "#d4c5a9",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/crossbody-bag-beige",
+        "image": "/static/products/crossbody-bag.png",
         "alt": "Beige mini crossbody bag"
       }
     ],
@@ -344,13 +344,13 @@
       {
         "name": "Blue Floral",
         "value": "#5b7fa6",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/midi-dress-blue-floral",
+        "image": "/static/products/floral-midi-dress.png",
         "alt": "Blue floral midi dress"
       },
       {
         "name": "Pink Floral",
         "value": "#d4858a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/midi-dress-pink-floral",
+        "image": "/static/products/floral-midi-dress.png",
         "alt": "Pink floral midi dress"
       }
     ],
@@ -377,13 +377,13 @@
       {
         "name": "Champagne",
         "value": "#e8d9b5",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/slip-dress-champagne",
+        "image": "/static/products/wrap-dress.png",
         "alt": "Champagne satin slip dress"
       },
       {
         "name": "Sage",
         "value": "#8fa888",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/slip-dress-sage",
+        "image": "/static/products/wrap-dress.png",
         "alt": "Sage satin slip dress"
       }
     ],
@@ -410,13 +410,13 @@
       {
         "name": "White",
         "value": "#f4f4f2",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/oxford-shirt-white",
+        "image": "/static/products/oxford-shirt.png",
         "alt": "White classic oxford shirt"
       },
       {
         "name": "Light Blue",
         "value": "#a8c4dd",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/oxford-shirt-light-blue",
+        "image": "/static/products/oxford-shirt.png",
         "alt": "Light blue classic oxford shirt"
       }
     ],
@@ -441,13 +441,13 @@
       {
         "name": "Charcoal",
         "value": "#3d3d3d",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/merino-crewneck-charcoal",
+        "image": "/static/products/ribbed-top-knit.png",
         "alt": "Charcoal merino wool crewneck sweater"
       },
       {
         "name": "Navy",
         "value": "#2c3e6b",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/merino-crewneck-navy",
+        "image": "/static/products/ribbed-top-knit.png",
         "alt": "Navy merino wool crewneck sweater"
       }
     ],
@@ -474,13 +474,13 @@
       {
         "name": "Indigo",
         "value": "#2e3f5c",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/selvedge-jeans-indigo",
+        "image": "/static/products/selvedge-jeans.png",
         "alt": "Indigo straight-leg selvedge jeans"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/selvedge-jeans-black",
+        "image": "/static/products/selvedge-jeans.png",
         "alt": "Black straight-leg selvedge jeans"
       }
     ],
@@ -507,13 +507,13 @@
       {
         "name": "Olive",
         "value": "#7c8468",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/bomber-jacket-olive",
+        "image": "/static/products/bomber-jacket.png",
         "alt": "Olive quilted bomber jacket"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/bomber-jacket-black",
+        "image": "/static/products/bomber-jacket.png",
         "alt": "Black quilted bomber jacket"
       }
     ],
@@ -538,13 +538,13 @@
       {
         "name": "Tan",
         "value": "#a0714f",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/penny-loafers-tan",
+        "image": "/static/products/penny-loafers.png",
         "alt": "Tan leather penny loafers"
       },
       {
         "name": "Black",
         "value": "#1a1a1a",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/penny-loafers-black",
+        "image": "/static/products/penny-loafers.png",
         "alt": "Black leather penny loafers"
       }
     ],
@@ -571,13 +571,13 @@
       {
         "name": "Brown",
         "value": "#8a5a3b",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chelsea-boots-brown",
+        "image": "/static/products/chelsea-boots.png",
         "alt": "Brown suede Chelsea boots"
       },
       {
         "name": "Sand",
         "value": "#d4b896",
-        "image": "https://res.cloudinary.com/demo/image/upload/v1/shopsphere/products/chelsea-boots-sand",
+        "image": "/static/products/chelsea-boots.png",
         "alt": "Sand suede Chelsea boots"
       }
     ],

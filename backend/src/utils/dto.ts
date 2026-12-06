@@ -46,7 +46,19 @@ export interface ProductDTO {
   updatedAt: Date;
 }
 
-export const toProductDTO = (p: ProductDoc): ProductDTO => ({
+/**
+ * Seeded images may be stored as paths (e.g. `/static/products/x.png`) so the
+ * catalogue is portable across hosts. Absolute Cloudinary URLs pass through
+ * untouched; relative references are prefixed with the request origin.
+ */
+function absoluteImage(image: string, baseUrl: string): string {
+  if (/^(?:https?:)?\/\//i.test(image) || image.startsWith("data:") || !baseUrl) {
+    return image;
+  }
+  return `${baseUrl}${image.startsWith("/") ? image : `/${image}`}`;
+}
+
+export const toProductDTO = (p: ProductDoc, imageBaseUrl = ""): ProductDTO => ({
   // lean() documents expose `_id` but no `id` virtual, so fall back to it.
   id: (p.id as string | undefined) ?? String(p._id ?? ""),
   name: p.name,
@@ -65,7 +77,12 @@ export const toProductDTO = (p: ProductDoc): ProductDTO => ({
   sizes: p.sizes,
   soldOutSizes: p.soldOutSizes,
   description: p.description ?? "",
-  variants: p.variants,
+  variants: p.variants.map((v) => ({
+    name: v.name,
+    value: v.value,
+    image: absoluteImage(v.image, imageBaseUrl),
+    ...(v.alt !== undefined ? { alt: v.alt } : {}),
+  })),
   isActive: p.isActive,
   createdAt: p.createdAt,
   updatedAt: p.updatedAt,

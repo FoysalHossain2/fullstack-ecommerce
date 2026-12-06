@@ -25,6 +25,12 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string().min(1),
   CLOUDINARY_API_SECRET: z.string().min(1),
   CLOUDINARY_UPLOAD_FOLDER: z.string().default("shopsphere/products"),
+  // Email (Gmail OAuth2) — get these from Google Cloud Console
+  EMAIL_USER: z.string().email().optional(),
+  EMAIL_CLIENT_ID: z.string().optional(),
+  EMAIL_CLIENT_SECRET: z.string().optional(),
+  EMAIL_REFRESH_TOKEN: z.string().optional(),
+  EMAIL_FROM_NAME: z.string().default("ShopSphere"),
 });
 
 export type Env = z.infer<typeof envSchema>;

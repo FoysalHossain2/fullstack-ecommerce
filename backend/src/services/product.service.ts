@@ -24,6 +24,7 @@ const SORTS: Record<ListShopInput["query"]["sort"], Record<string, SortOrder>> =
 
 export async function shopList(
   q: ListShopInput["query"],
+  imageBaseUrl = "",
 ): Promise<{ items: ProductDTO[]; pagination: PaginationMeta }> {
   const filter: FilterQuery<IProduct> = { isActive: true };
 
@@ -72,17 +73,19 @@ export async function shopList(
   ]);
 
   // lean() returns plain objects — cast them to ProductDoc-compatible shape via DTO
-  const items = docs.map((d) => toProductDTO(d as unknown as Parameters<typeof toProductDTO>[0]));
+  const items = docs.map((d) =>
+    toProductDTO(d as unknown as Parameters<typeof toProductDTO>[0], imageBaseUrl),
+  );
 
   return { items, pagination: paginate(q.page, q.limit, total) };
 }
 
 // ── Single product ────────────────────────────────────────────────────────────
 
-export async function getBySlug(slug: string): Promise<ProductDTO> {
+export async function getBySlug(slug: string, imageBaseUrl = ""): Promise<ProductDTO> {
   const doc = await Product.findOne({ slug, isActive: true });
   if (!doc) throw new NotFoundError("Product not found.");
-  return toProductDTO(doc);
+  return toProductDTO(doc, imageBaseUrl);
 }
 
 // ── Admin CRUD ────────────────────────────────────────────────────────────────

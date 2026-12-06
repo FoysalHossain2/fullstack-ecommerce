@@ -13,17 +13,26 @@ import type {
 
 // ── Public ────────────────────────────────────────────────────────────────────
 
+/**
+ * Origin the client used to reach the API. Relative image references (the
+ * bundled catalogue photos) are expanded against it so they stay loadable from
+ * the frontend's origin too.
+ */
+function imageBaseUrl(req: Request): string {
+  return `${req.protocol}://${req.get("host") ?? "localhost"}`;
+}
+
 /** GET /api/v1/products — paginated shop listing with filters */
 export async function list(req: Request, res: Response): Promise<void> {
   const { query } = getValidated<ListShopInput>(req);
-  const { items, pagination } = await productService.shopList(query);
+  const { items, pagination } = await productService.shopList(query, imageBaseUrl(req));
   sendData(req, res, items, { pagination });
 }
 
 /** GET /api/v1/products/:slug — single active product */
 export async function getBySlug(req: Request, res: Response): Promise<void> {
   const { params } = getValidated<GetProductInput>(req);
-  sendData(req, res, await productService.getBySlug(params.slug));
+  sendData(req, res, await productService.getBySlug(params.slug, imageBaseUrl(req)));
 }
 
 // ── Admin ─────────────────────────────────────────────────────────────────────

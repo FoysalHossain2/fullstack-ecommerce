@@ -14,7 +14,8 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "seed": "tsx src/scripts/seedProducts.ts"
+    "seed": "tsx src/scripts/seedProducts.ts",
+    "upload:images": "tsx src/scripts/uploadProductImages.ts"
   },
   "dependencies": {
     "argon2": "^0.41.1",
@@ -28,6 +29,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.0",
     "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
     "pino": "^9.5.0",
     "pino-http": "^10.3.0",
     "zod": "^3.24.1"
