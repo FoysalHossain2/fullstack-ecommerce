@@ -1,12 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TopBar from './TopBar';
 import SearchBar, { type SearchPayload } from './SearchBar';
 import MainNav from './MainNav';
-import AuthModal from './AuthModal';
+import AuthModal, { type AuthUser } from './AuthModal';
 import { CartIcon, HeartIcon, PhoneIcon, UserIcon } from '../icons';
 import type { AnchorLink, NavItem, PhoneLink } from '@/api/content/types';
 import './Header.css';
+
+function readStoredUser(): AuthUser | null {
+  try {
+    const raw = localStorage.getItem('roiser_auth_user');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<AuthUser>;
+    return parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string'
+      ? (parsed as AuthUser)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function getAvatarDataUri(name: string): string {
+  const initial = (name.trim().charAt(0) || 'U').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#14141e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="600">${initial}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 export interface HeaderProps {
   nav: NavItem[];
@@ -30,6 +49,34 @@ export default function Header({
   onSearch,
 }: HeaderProps) {
   const [authOpen, setAuthOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readStoredUser());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointerDown = (event: MouseEvent) => {
+      if (accountRef.current && !accountRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [menuOpen]);
+
+  const handleLogout = async () => {
+    setMenuOpen(false);
+    try {
+      await fetch('/api/v1/auth/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch {
+      // Clear local session even if network request fails
+    }
+    localStorage.removeItem('roiser_auth_user');
+    setAuthUser(null);
+  };
 
   return (
     <>
@@ -59,15 +106,62 @@ export default function Header({
               <a className="icon-btn" href="#wishlist" aria-label="View wishlist">
                 <HeartIcon size={19} />
               </a>
-              <button
-                type="button"
-                className="icon-btn header-account"
-                onClick={() => setAuthOpen(true)}
-                aria-label="Log in or register"
-                aria-haspopup="dialog"
-              >
-                <UserIcon size={19} />
-              </button>
+              {authUser ? (
+                <div ref={accountRef} className="relative flex items-center gap-2">
+                  <button
+                    type="button"
+                    className="icon-btn header-account overflow-hidden p-0"
+                    onClick={() => setMenuOpen((prev) => !prev)}
+                    aria-label={`${authUser.name} account menu`}
+                    aria-expanded={menuOpen}
+                  >
+                    <img
+                      src={authUser.avatar || getAvatarDataUri(authUser.name)}
+                      alt={authUser.name}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  </button>
+
+                  {menuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Account menu"
+                      className="absolute top-[calc(100%+10px)] right-0 z-50 min-w-[190px] rounded-[10px] border border-line bg-white p-2 shadow-[0_14px_34px_rgba(20,20,30,0.14)]"
+                    >
+                      <div className="border-b border-line px-3 py-2">
+                        <p className="truncate text-[13px] font-semibold text-ink">{authUser.name}</p>
+                        <p className="truncate text-[11.5px] text-muted-2">{authUser.email}</p>
+                      </div>
+                      <Link
+                        to="/shop"
+                        role="menuitem"
+                        onClick={() => setMenuOpen(false)}
+                        className="mt-1 block rounded-[6px] px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-[#f4f3f1]"
+                      >
+                        Dashboard
+                      </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="block w-full rounded-[6px] px-3 py-2 text-left text-[13px] font-medium text-brand transition-colors hover:bg-[#fff5f5]"
+                      >
+                        Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="icon-btn header-account"
+                  onClick={() => setAuthOpen(true)}
+                  aria-label="Log in or register"
+                  aria-haspopup="dialog"
+                >
+                  <UserIcon size={19} />
+                </button>
+              )}
 
               <span className="header-tools__divider" aria-hidden="true" />
 
@@ -88,7 +182,14 @@ export default function Header({
 
       <MainNav items={nav} />
 
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        onAuthSuccess={(user) => {
+          setAuthUser(user);
+          setMenuOpen(false);
+        }}
+      />
     </>
   );
 }

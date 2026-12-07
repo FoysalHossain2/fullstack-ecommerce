@@ -20,71 +20,89 @@ const COUNTRY_CODES = [
 
 const EMPTY_FORM = { name: '', identifier: '', password: '', phone: '', code: '' };
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  roles?: string[];
+  avatar?: string;
+}
+
 export interface AuthModalProps {
   open: boolean;
   onClose: () => void;
+  onAuthSuccess?: (user: AuthUser) => void;
 }
 
-export default function AuthModal({ open, onClose }: AuthModalProps) {
-  const [tab, setTab] = useState<AuthTab>('password');
-  const [mode, setMode] = useState<AuthMode>('login');
-  const [step, setStep] = useState<AuthStep>('credentials');
-  const [verifyEmail, setVerifyEmail] = useState('');
-  const [devCode, setDevCode] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [dialCode, setDialCode] = useState(COUNTRY_CODES[0].code);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [notice, setNotice] = useState<string | null>(null);
-  const firstFieldRef = useRef<HTMLInputElement>(null);
+  export default function AuthModal({ open, onClose, onAuthSuccess }: AuthModalProps) {
+    const [tab, setTab] = useState<AuthTab>('password');
+    const [mode, setMode] = useState<AuthMode>('login');
+    const [step, setStep] = useState<AuthStep>('credentials');
+    const [verifyEmail, setVerifyEmail] = useState('');
+    const [countdown, setCountdown] = useState(0);
+    const [submitting, setSubmitting] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [dialCode, setDialCode] = useState(COUNTRY_CODES[0].code);
+    const [form, setForm] = useState(EMPTY_FORM);
+    const [notice, setNotice] = useState<string | null>(null);
+    const firstFieldRef = useRef<HTMLInputElement>(null);
 
-  // Every open starts from a clean form so a dismissed dialog never leaks entries.
-  useEffect(() => {
-    if (!open) return;
-    setMode('login');
-    setTab('password');
-    setStep('credentials');
-    setVerifyEmail('');
-    setDevCode(null);
-    setSubmitting(false);
-    setShowPassword(false);
-    setNotice(null);
-    setForm(EMPTY_FORM);
-  }, [open]);
+    // Every open starts from a clean form so a dismissed dialog never leaks entries.
+    useEffect(() => {
+      if (!open) return;
+      setMode('login');
+      setTab('password');
+      setStep('credentials');
+      setVerifyEmail('');
+      setCountdown(0);
+      setSubmitting(false);
+      setShowPassword(false);
+      setNotice(null);
+      setForm(EMPTY_FORM);
+    }, [open]);
 
-  // Lock background scroll, close on Escape and focus the first field while open.
-  useEffect(() => {
-    if (!open) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+    // Lock background scroll, close on Escape and focus the first field while open.
+    useEffect(() => {
+      if (!open) return undefined;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKey);
+      const focusTimer = window.setTimeout(() => firstFieldRef.current?.focus(), 120);
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener('keydown', handleKey);
+        window.clearTimeout(focusTimer);
+      };
+    }, [open, onClose]);
+
+    // 30-second countdown timer while on the email verification step
+    useEffect(() => {
+      if (!open || step !== 'verify' || countdown <= 0) return undefined;
+      const timer = window.setInterval(() => {
+        setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+      }, 1000);
+      return () => window.clearInterval(timer);
+    }, [open, step, countdown]);
+
+    const updateField = (key: keyof typeof form) => (event: ChangeEvent<HTMLInputElement>) => {
+      setForm((current) => ({ ...current, [key]: event.target.value }));
+      setNotice(null);
     };
-    window.addEventListener('keydown', handleKey);
-    const focusTimer = window.setTimeout(() => firstFieldRef.current?.focus(), 120);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKey);
-      window.clearTimeout(focusTimer);
+
+    const switchMode = (next: AuthMode) => {
+      setMode(next);
+      setShowPassword(false);
+      setNotice(null);
     };
-  }, [open, onClose]);
 
-  const updateField = (key: keyof typeof form) => (event: ChangeEvent<HTMLInputElement>) => {
-    setForm((current) => ({ ...current, [key]: event.target.value }));
-    setNotice(null);
-  };
-
-  const switchMode = (next: AuthMode) => {
-    setMode(next);
-    setShowPassword(false);
-    setNotice(null);
-  };
-
-  const switchTab = (next: AuthTab) => {
-    setTab(next);
-    setShowPassword(false);
-    setNotice(null);
-  };
+    const switchTab = (next: AuthTab) => {
+      setTab(next);
+      setShowPassword(false);
+      setNotice(null);
+    };
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -111,6 +129,7 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
           }
           if (json?.data?.user) {
             localStorage.setItem('roiser_auth_user', JSON.stringify(json.data.user));
+            onAuthSuccess?.(json.data.user as AuthUser);
           }
           onClose();
           return;
@@ -141,14 +160,18 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
 
         if (json?.data?.requiresVerification) {
           setVerifyEmail(json.data.email ?? identifier);
-          setDevCode(json.data.devCode ?? null);
+          setCountdown(
+            typeof json.data.expiresInSeconds === 'number' ? json.data.expiresInSeconds : 30,
+          );
+          setForm((current) => ({ ...current, code: '' }));
           setStep('verify');
-          setNotice(json.data.message ?? 'Please enter the 6-digit verification code.');
+          setNotice(null);
           return;
         }
 
         if (json?.data?.user) {
           localStorage.setItem('roiser_auth_user', JSON.stringify(json.data.user));
+          onAuthSuccess?.(json.data.user as AuthUser);
         }
         onClose();
       } catch {
@@ -173,8 +196,11 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
           setNotice(json?.error?.message ?? 'Could not resend verification code.');
           return;
         }
-        setDevCode(json?.data?.devCode ?? null);
-        setNotice('A new 6-digit verification code has been sent.');
+        setCountdown(
+          typeof json?.data?.expiresInSeconds === 'number' ? json.data.expiresInSeconds : 30,
+        );
+        setForm((current) => ({ ...current, code: '' }));
+        setNotice('A new 6-digit verification code has been sent to your email.');
       } catch {
         setNotice('Network error while resending code.');
       } finally {
@@ -243,9 +269,18 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                   <p className="auth__socials-title" style={{ textAlign: 'left', marginBottom: 4 }}>
                     Step 2 of 2 — Verify Email
                   </p>
-                  <p className="auth__switch" style={{ textAlign: 'left', marginTop: 0 }}>
-                    Enter the 6-digit code sent to <strong>{verifyEmail}</strong>
-                    {devCode ? ` (Dev code: ${devCode})` : ''}
+                  <p
+                    className="auth__switch"
+                    style={{
+                      textAlign: 'left',
+                      marginTop: 4,
+                      color: countdown > 0 ? '#52525b' : '#dc2626',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {countdown > 0
+                      ? `Code expires in 00:${String(countdown).padStart(2, '0')}`
+                      : 'Code expired. Please request a new code.'}
                   </p>
 
                   <input
@@ -262,7 +297,11 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                     onChange={updateField('code')}
                   />
 
-                  <button type="submit" className="auth__submit" disabled={submitting}>
+                  <button
+                    type="submit"
+                    className="auth__submit"
+                    disabled={submitting || countdown === 0}
+                  >
                     <span>{submitting ? 'VERIFYING...' : 'VERIFY & CONTINUE'}</span>
                   </button>
 
@@ -277,9 +316,9 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                       type="button"
                       className="auth__switch-link"
                       onClick={handleResendCode}
-                      disabled={submitting}
+                      disabled={submitting || countdown > 0}
                     >
-                      Resend code
+                      {countdown > 0 ? `Resend code (${countdown}s)` : 'Resend code'}
                     </button>
                     {' · '}
                     <button
@@ -390,39 +429,39 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                     </div>
                   )}
 
-                    <button type="submit" className="auth__submit" disabled={submitting}>
-                      {tab === 'phone' ? (
-                        <>
-                          <PhoneIcon size={17} />
-                          <span>Send code via SMS</span>
-                        </>
-                      ) : (
-                  <span>
-                    {submitting
-                      ? 'PLEASE WAIT...'
-                      : mode === 'login'
-                        ? 'LOGIN'
-                        : 'SIGN UP'}
-                  </span>
-                      )}
-                    </button>
-
-                    {notice && (
-                      <p className="auth__notice" role="status">
-                        {notice}
-                      </p>
+                  <button type="submit" className="auth__submit" disabled={submitting}>
+                    {tab === 'phone' ? (
+                      <>
+                        <PhoneIcon size={17} />
+                        <span>Send code via SMS</span>
+                      </>
+                    ) : (
+                      <span>
+                        {submitting
+                          ? 'PLEASE WAIT...'
+                          : mode === 'login'
+                            ? 'LOGIN'
+                            : 'SIGN UP'}
+                      </span>
                     )}
+                  </button>
 
-                    <p className="auth__switch">
-                      {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
-                      <button
-                        type="button"
-                        className="auth__switch-link"
-                        onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}
-                      >
-                        {mode === 'login' ? 'Sign up' : 'Log in'}
-                      </button>
+                  {notice && (
+                    <p className="auth__notice" role="status">
+                      {notice}
                     </p>
+                  )}
+
+                  <p className="auth__switch">
+                    {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+                    <button
+                      type="button"
+                      className="auth__switch-link"
+                      onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}
+                    >
+                      {mode === 'login' ? 'Sign up' : 'Log in'}
+                    </button>
+                  </p>
                 </form>
               )}
 
