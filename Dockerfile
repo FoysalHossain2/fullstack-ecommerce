@@ -16,6 +16,6 @@ COPY backend/src ./src
 COPY backend/public ./public
 RUN npm run build
 
-EXPOSE 4000
+EXPOSE 5000
 
 CMD ["npm", "start"]

@@ -7,7 +7,7 @@ services:
       # Transactions need a replica set, so the API talks to the single-node rs0 below.
       MONGODB_URI: mongodb://mongo:27017/shopsphere?replicaSet=rs0
     ports:
-      - "4000:4000"
+      - "5000:5000"
     depends_on:
       mongo:
         condition: service_healthy

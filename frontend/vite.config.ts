@@ -15,7 +15,7 @@ export default defineConfig({
     // Backend (backend/src/config/env.ts) defaults to :4000 and allows :5173 via CORS.
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        target: 'http://localhost:5000',
         changeOrigin: true,
       },
     },
