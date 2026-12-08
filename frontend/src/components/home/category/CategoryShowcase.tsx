@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRightIcon } from '../../icons';
 import type { CategoryCard } from '@/api/content/types';
@@ -29,10 +30,10 @@ export default function CategoryShowcase({ cards }: CategoryShowcaseProps) {
             </h2>
           </div>
 
-          <a className="showcase__all" href="#all-categories">
+          <Link className="showcase__all" to="/shop">
             View All Categories
             <ArrowRightIcon size={17} />
-          </a>
+          </Link>
         </motion.header>
 
         <ul className="showcase__grid">
@@ -45,7 +46,7 @@ export default function CategoryShowcase({ cards }: CategoryShowcaseProps) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.75, ease: EASE, delay: index * 0.08 }}
             >
-              <a className="cat-card__link" href={card.href}>
+              <Link className="cat-card__link" to={card.href}>
                 <img
                   className="cat-card__image"
                   src={card.image}
@@ -61,7 +62,7 @@ export default function CategoryShowcase({ cards }: CategoryShowcaseProps) {
                     <ArrowRightIcon size={16} />
                   </span>
                 </span>
-              </a>
+              </Link>
             </motion.li>
           ))}
         </ul>

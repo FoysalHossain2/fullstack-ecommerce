@@ -1,4 +1,5 @@
 import { useRef, useState, type FocusEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValue } from 'framer-motion';
 import { ArrowUpRightIcon } from '../../icons';
 import { Price } from '../../common/Price';
@@ -68,9 +69,9 @@ export default function CollectionSpotlight({ items }: CollectionSpotlightProps)
               <ul>
                 {items.map((item) => (
                   <li key={item.id}>
-                    <a
+                      <Link
                       className={`spotlight__row${activeId === item.id ? ' is-active' : ''}`}
-                      href={item.href}
+                      to={item.href}
                       onMouseEnter={(event) => handlePointer(event, item)}
                       onMouseMove={(event) => handlePointer(event, item)}
                       onFocus={(event) => handleFocus(event, item)}
@@ -80,81 +81,81 @@ export default function CollectionSpotlight({ items }: CollectionSpotlightProps)
                         <span className="spotlight__row-more">More</span>
                         <ArrowUpRightIcon size={19} />
                       </span>
-                    </a>
+                  </Link>
                   </li>
                 ))}
-              </ul>
+            </ul>
 
-              <AnimatePresence>
-                {preview && (
-                  <motion.div
-                    className="spotlight__preview"
-                    style={{ x: previewX, y: previewY }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
-                    aria-hidden="true"
-                  >
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.img
-                        key={preview.id}
-                        src={preview.image}
-                        alt=""
-                        initial={{ opacity: 0, x: -42 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 28 }}
-                        transition={{ duration: 0.38, ease: EASE }}
-                        draggable="false"
-                      />
-                    </AnimatePresence>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <a className="spotlight__all" href="#all-collection">
-              View All Collection
-            </a>
-          </motion.div>
-
-          <motion.div
-            className="spotlight__stage"
-            initial={{ opacity: 0, x: 44 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                className="spotlight__stage-image"
-                key={active.id}
-                src={active.image}
-                alt={active.alt}
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.55, ease: EASE }}
-                draggable="false"
-              />
+            <AnimatePresence>
+              {preview && (
+                <motion.div
+                  className="spotlight__preview"
+                  style={{ x: previewX, y: previewY }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  aria-hidden="true"
+                >
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.img
+                      key={preview.id}
+                      src={preview.image}
+                      alt=""
+                      initial={{ opacity: 0, x: -42 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 28 }}
+                      transition={{ duration: 0.38, ease: EASE }}
+                      draggable="false"
+                    />
+                  </AnimatePresence>
+                </motion.div>
+              )}
             </AnimatePresence>
-
-            {active.badge && <span className="spotlight__badge">{active.badge}</span>}
-
-            <div className="spotlight__card">
-              <div className="spotlight__card-info">
-                <p className="spotlight__card-name">{active.name}</p>
-                <p className="spotlight__card-price">
-                  <Price price={active.price} compareAt={active.compareAt} compareClassName="is-compare" />
-                </p>
-              </div>
-              <button className="spotlight__quick" type="button">
-                Quick View
-              </button>
-            </div>
-          </motion.div>
         </div>
-      </div>
-    </section>
+
+        <a className="spotlight__all" href="#all-collection">
+          View All Collection
+        </a>
+      </motion.div>
+
+      <motion.div
+        className="spotlight__stage"
+        initial={{ opacity: 0, x: 44 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.img
+            className="spotlight__stage-image"
+            key={active.id}
+            src={active.image}
+            alt={active.alt}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: EASE }}
+            draggable="false"
+          />
+        </AnimatePresence>
+
+        {active.badge && <span className="spotlight__badge">{active.badge}</span>}
+
+        <div className="spotlight__card">
+          <div className="spotlight__card-info">
+            <p className="spotlight__card-name">{active.name}</p>
+            <p className="spotlight__card-price">
+              <Price price={active.price} compareAt={active.compareAt} compareClassName="is-compare" />
+            </p>
+          </div>
+          <button className="spotlight__quick" type="button">
+            Quick View
+          </button>
+        </div>
+      </motion.div>
+    </div>
+      </div >
+    </section >
   );
 }

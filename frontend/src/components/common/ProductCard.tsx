@@ -19,6 +19,9 @@ export interface ProductCardProps {
   /** Colour variants; the first one is active until a swatch is picked. */
   variants: ProductVariant[];
   layout?: 'grid' | 'list';
+  /** Controlled wishlist state when wired to StoreContext. */
+  wished?: boolean;
+  onToggleWishlist?: (variantIndex: number) => void;
   /** Opens the product detail page. */
   onOpen?: (variantIndex: number) => void;
   /** Opens the quick view drawer (eye icon). Falls back to `onOpen`. */
@@ -46,13 +49,24 @@ export default function ProductCard({
   description,
   variants,
   layout = 'grid',
+  wished: controlledWished,
+  onToggleWishlist,
   onOpen,
   onQuickView,
   onAddToCart,
 }: ProductCardProps) {
   const [variantIndex, setVariantIndex] = useState(0);
-  const [wished, setWished] = useState(false);
+  const [localWished, setLocalWished] = useState(false);
   const [compared, setCompared] = useState(false);
+
+  const wished = controlledWished ?? localWished;
+  const handleToggleWishlist = () => {
+    if (onToggleWishlist) {
+      onToggleWishlist(variantIndex);
+    } else {
+      setLocalWished((value) => !value);
+    }
+  };
 
   const variant = variants[variantIndex] ?? variants[0];
 
@@ -168,7 +182,7 @@ export default function ProductCard({
         <div className="pcard__actions">
           <button
             type="button"
-            onClick={() => setWished((value) => !value)}
+            onClick={handleToggleWishlist}
             aria-pressed={wished}
             aria-label={`Add ${name} to wishlist`}
             className={actionClass}

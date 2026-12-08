@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
@@ -122,10 +123,12 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                 ))}
               </motion.h1>
 
-              <motion.a className="hero-copy__cta" href={slide.cta.href} variants={itemVariants}>
-                {slide.cta.label}
-                <ArrowUpRightIcon size={17} />
-              </motion.a>
+              <motion.div variants={itemVariants}>
+                <Link className="hero-copy__cta" to={slide.cta.href}>
+                  {slide.cta.label}
+                  <ArrowUpRightIcon size={17} />
+                </Link>
+              </motion.div>
             </motion.div>
           </motion.div>
         </AnimatePresence>

@@ -26,7 +26,6 @@ export default function SiteLayout() {
           currencies={data.currencies}
           searchCategories={data.searchCategories}
           storePhone={data.storePhone}
-          cart={data.cart}
           onSearch={handleSearch}
         />
       )}

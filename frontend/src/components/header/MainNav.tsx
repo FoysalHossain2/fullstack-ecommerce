@@ -52,10 +52,10 @@ export default function MainNav({ items }: MainNavProps) {
           })}
         </ul>
 
-        <a className="nav__promo" href="#sale">
+        <Link className="nav__promo" to="/shop" onClick={() => setOpen(false)}>
           <span>Get 30% Discount Now</span>
           <span className="nav__promo-pill">SALE</span>
-        </a>
+        </Link>
       </div>
     </nav>
   );

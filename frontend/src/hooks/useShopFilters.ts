@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import type { PriceBounds, ShopFilters, ShopProduct, ShopView } from '@/api/content/types';
 
 export type FilterListField = 'categories' | 'colors' | 'sizes' | 'brands' | 'stock';
@@ -14,6 +15,9 @@ interface UseShopFiltersOptions {
  * and derives the filtered/paged product list. Keeps the page component lean.
  */
 export function useShopFilters({ products, priceBounds, productsPerPage }: UseShopFiltersOptions) {
+  const [searchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category');
+
   const createEmptyFilters = useCallback(
     (): ShopFilters => ({
       categories: [],
@@ -27,7 +31,19 @@ export function useShopFilters({ products, priceBounds, productsPerPage }: UseSh
     [priceBounds.min, priceBounds.max],
   );
 
-  const [filters, setFilters] = useState<ShopFilters>(createEmptyFilters);
+  const [filters, setFilters] = useState<ShopFilters>(() => ({
+    ...createEmptyFilters(),
+    categories: initialCategory ? [initialCategory] : [],
+  }));
+
+  useEffect(() => {
+    const categoryParam = searchParams.get('category');
+    setFilters((current) => ({
+      ...current,
+      categories: categoryParam ? [categoryParam] : [],
+    }));
+    setPage(1);
+  }, [searchParams]);
   const [sort, setSortState] = useState('default');
   const [page, setPage] = useState(1);
   const [view, setView] = useState<ShopView>('grid');

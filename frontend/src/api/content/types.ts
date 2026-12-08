@@ -138,7 +138,6 @@ export interface SiteContent {
   openingHours: OpeningHour[];
   supportPhone: PhoneLink;
   services: ServiceItem[];
-  cart: { count: number; total: number };
   heroSlides: HeroSlide[];
   categoryCircles: CategoryCircle[];
   spotlightItems: SpotlightItem[];

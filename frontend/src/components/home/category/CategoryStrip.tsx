@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   HangerDressIcon,
@@ -45,7 +46,7 @@ export default function CategoryStrip({ categories }: CategoryStripProps) {
 
               return (
                 <li className="cat-item" key={item.name}>
-                  <a className="cat-item__link" href={item.href}>
+                  <Link className="cat-item__link" to={item.href}>
                     <span className={`cat-item__thumb${isSale ? ' cat-item__thumb--sale' : ''}`}>
                       {isSale ? (
                         <span className="cat-item__sale">Sale</span>
@@ -54,7 +55,7 @@ export default function CategoryStrip({ categories }: CategoryStripProps) {
                       ) : null}
                     </span>
                     <span className="cat-item__label">{item.name}</span>
-                  </a>
+                  </Link>
                 </li>
               );
             })}

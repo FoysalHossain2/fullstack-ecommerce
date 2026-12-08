@@ -5,6 +5,7 @@ import { CompareIcon, EyeIcon, HeartIcon } from '../../icons';
 import { Price } from '../../common/Price';
 import QuickViewDrawer from '../../shop/QuickViewDrawer';
 import { useShopContent } from '@/hooks/useShopContent';
+import { useStore } from '@/context/StoreContext';
 import type { ShopProduct, TrendingProduct } from '@/api/content/types';
 import './TrendingProducts.css';
 
@@ -52,9 +53,46 @@ export interface TrendingProductsProps {
 export default function TrendingProducts({ products }: TrendingProductsProps) {
   const [quickViewProduct, setQuickViewProduct] = useState<ShopProduct | null>(null);
   const { data: shopData } = useShopContent();
+  const { addToCart, isWishlisted, toggleWishlist } = useStore();
 
   const openQuickView = (product: TrendingProduct) => {
     setQuickViewProduct(toShopProduct(product, shopData?.products));
+  };
+
+  const handleAddToCart = (product: TrendingProduct) => {
+    const resolved = toShopProduct(product, shopData?.products);
+    const variant = resolved.variants[0];
+    const defaultSize = resolved.sizes[0];
+    addToCart({
+      id: resolved.id,
+      ...(resolved.slug ? { slug: resolved.slug } : {}),
+      name: resolved.name,
+      category: resolved.category,
+      price: resolved.price,
+      ...(resolved.compareAt !== undefined ? { compareAt: resolved.compareAt } : {}),
+      image: variant?.image ?? product.image,
+      ...(variant?.name ? { color: variant.name } : {}),
+      ...(defaultSize ? { size: defaultSize } : {}),
+      quantity: 1,
+    });
+  };
+
+  const handleToggleWishlist = (product: TrendingProduct) => {
+    const resolved = toShopProduct(product, shopData?.products);
+    const variant = resolved.variants[0];
+    const defaultSize = resolved.sizes[0];
+    toggleWishlist({
+      id: resolved.id,
+      ...(resolved.slug ? { slug: resolved.slug } : {}),
+      name: resolved.name,
+      category: resolved.category,
+      price: resolved.price,
+      ...(resolved.compareAt !== undefined ? { compareAt: resolved.compareAt } : {}),
+      image: variant?.image ?? product.image,
+      ...(variant?.name ? { color: variant.name } : {}),
+      ...(defaultSize ? { size: defaultSize } : {}),
+      inStock: resolved.inStock,
+    });
   };
 
   const productHref = (product: TrendingProduct) => {
@@ -92,26 +130,43 @@ export default function TrendingProducts({ products }: TrendingProductsProps) {
                 </Link>
 
                 <div className="product-card__actions">
-                  <button type="button" aria-label={`Add ${product.name} to wishlist`}>
-                    <HeartIcon size={17} />
-                  </button>
-                  <button type="button" aria-label={`Compare ${product.name}`}>
-                    <CompareIcon size={17} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openQuickView(product)}
-                    aria-label={`Quick view ${product.name}`}
-                  >
-                    <EyeIcon size={17} />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleWishlist(product)}
+                      aria-pressed={isWishlisted(toShopProduct(product, shopData?.products).id)}
+                      aria-label={`Add ${product.name} to wishlist`}
+                    >
+                      <HeartIcon
+                        size={17}
+                        fill={
+                          isWishlisted(toShopProduct(product, shopData?.products).id)
+                            ? 'currentColor'
+                            : 'none'
+                        }
+                        className={
+                          isWishlisted(toShopProduct(product, shopData?.products).id)
+                            ? 'text-brand'
+                            : ''
+                        }
+                      />
+                    </button>
+                    <button type="button" aria-label={`Compare ${product.name}`}>
+                      <CompareIcon size={17} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openQuickView(product)}
+                      aria-label={`Quick view ${product.name}`}
+                    >
+                      <EyeIcon size={17} />
+                    </button>
                 </div>
 
                 <div className="product-card__buy">
                   <button
                     className="product-card__cart"
                     type="button"
-                    onClick={() => openQuickView(product)}
+                    onClick={() => handleAddToCart(product)}
                   >
                     Add to Cart
                   </button>
@@ -133,26 +188,26 @@ export default function TrendingProducts({ products }: TrendingProductsProps) {
                   <Price price={product.price} compareAt={product.compareAt} compareClassName="is-compare" />
                 </p>
                 {
-              product.colors && (
-                <ul className="product-card__colors" aria-label="Available colors">
-                  {product.colors.map((color) => (
-                    <li key={color} style={{ background: color }} />
-                  ))}
-                </ul>
-              )
-            }
+                  product.colors && (
+                    <ul className="product-card__colors" aria-label="Available colors">
+                      {product.colors.map((color) => (
+                        <li key={color} style={{ background: color }} />
+                      ))}
+                    </ul>
+                  )
+                }
               </div>
-    </motion.li>
-  ))
-}
+            </motion.li>
+          ))
+          }
         </ul >
       </div >
 
-  <QuickViewDrawer
-    product={quickViewProduct}
-    categoryLabels={shopData?.categoryLabels ?? {}}
-    onClose={() => setQuickViewProduct(null)}
-  />
+      <QuickViewDrawer
+        product={quickViewProduct}
+        categoryLabels={shopData?.categoryLabels ?? {}}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </section >
   );
 }

@@ -4,7 +4,9 @@ import TopBar from './TopBar';
 import SearchBar, { type SearchPayload } from './SearchBar';
 import MainNav from './MainNav';
 import AuthModal, { type AuthUser } from './AuthModal';
+import CartDrawer from '../shop/CartDrawer';
 import { CartIcon, HeartIcon, PhoneIcon, UserIcon } from '../icons';
+import { useStore } from '@/context/StoreContext';
 import type { AnchorLink, NavItem, PhoneLink } from '@/api/content/types';
 import './Header.css';
 
@@ -34,7 +36,6 @@ export interface HeaderProps {
   currencies: string[];
   searchCategories: string[];
   storePhone: PhoneLink;
-  cart: { count: number; total: number };
   onSearch?: (payload: SearchPayload) => void;
 }
 
@@ -45,13 +46,13 @@ export default function Header({
   currencies,
   searchCategories,
   storePhone,
-  cart,
   onSearch,
 }: HeaderProps) {
   const [authOpen, setAuthOpen] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => readStoredUser());
   const [menuOpen, setMenuOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
+  const { cartCount, cartTotal, setCartOpen, wishlist } = useStore();
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -103,9 +104,12 @@ export default function Header({
               <a className="icon-btn" href={storePhone.href} aria-label="Call us now">
                 <PhoneIcon size={19} />
               </a>
-              <a className="icon-btn" href="#wishlist" aria-label="View wishlist">
+              <Link className="icon-btn relative" to="/wishlist" aria-label="View wishlist">
                 <HeartIcon size={19} />
-              </a>
+                {wishlist.length > 0 && (
+                  <span className="header-cart__badge">{wishlist.length}</span>
+                )}
+              </Link>
               {authUser ? (
                 <div ref={accountRef} className="relative flex items-center gap-2">
                   <button
@@ -165,16 +169,23 @@ export default function Header({
 
               <span className="header-tools__divider" aria-hidden="true" />
 
-              <a className="header-cart" href="#cart">
+              <button
+                type="button"
+                className="header-cart"
+                onClick={() => setCartOpen(true)}
+                aria-label="Open shopping cart"
+              >
                 <span className="header-cart__icon">
                   <CartIcon size={20} />
-                  {cart.count > 0 && <span className="header-cart__badge">{cart.count}</span>}
+                  {cartCount > 0 && (
+                    <span className="header-cart__badge">{cartCount > 99 ? '99+' : cartCount}</span>
+                  )}
                 </span>
                 <span className="header-cart__text">
                   <small>Your cart,</small>
-                  <strong>${cart.total.toFixed(2)}</strong>
+                  <strong>${cartTotal.toFixed(2)}</strong>
                 </span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -190,6 +201,8 @@ export default function Header({
           setMenuOpen(false);
         }}
       />
+
+      <CartDrawer />
     </>
   );
 }

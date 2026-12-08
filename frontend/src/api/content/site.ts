@@ -35,10 +35,10 @@ export const siteContent: SiteContent = {
   ],
 
   topbarLinks: [
-    { label: 'About', href: '#about' },
-    { label: 'My Account', href: '#account' },
-    { label: 'Wishlist', href: '#wishlist' },
-    { label: 'Checkout', href: '#checkout' },
+    { label: 'About', href: '/shop' },
+    { label: 'My Account', href: '/wishlist' },
+    { label: 'Wishlist', href: '/wishlist' },
+    { label: 'Checkout', href: '/checkout' },
   ],
 
   languages: ['English', 'Español', 'Français', 'العربية'],
@@ -87,15 +87,13 @@ export const siteContent: SiteContent = {
     { icon: 'support', title: 'Customer Service', text: 'Top notch customer service' },
   ],
 
-  cart: { count: 2, total: 1280 },
-
   /** Hero carousel — each slide is a pair of full-bleed image panels. */
   heroSlides: [
     {
       id: 'women',
       eyebrow: 'Collection Summer 2024',
       title: ['Be The First', 'To Wear'],
-      cta: { label: 'Explore Collection', href: '#women' },
+      cta: { label: 'Explore Collection', href: '/women' },
       panels: [
         {
           image: heroWomenLeft,
@@ -111,7 +109,7 @@ export const siteContent: SiteContent = {
       id: 'men',
       eyebrow: 'Collection Summer 2024',
       title: ['Latest Fashion', 'Drops'],
-      cta: { label: 'Explore Collection', href: '#men' },
+      cta: { label: 'Explore Collection', href: '/men' },
       panels: [
         {
           image: heroMenLeft,
@@ -129,12 +127,12 @@ export const siteContent: SiteContent = {
   categoryCircles: [
     { name: 'Women', href: '/women', icon: 'handbag' },
     { name: 'Men', href: '/men', icon: 'jacket' },
-    { name: 'Dresses', href: '#dresses', icon: 'dress' },
-    { name: 'Tops', href: '#tops', icon: 'tshirt' },
-    { name: 'Shoes', href: '#shoes', icon: 'heel' },
-    { name: 'Bags', href: '#bags', icon: 'tote' },
-    { name: 'Accessories', href: '#accessories', icon: 'hat' },
-    { name: 'Sale', href: '#sale', variant: 'sale' },
+    { name: 'Dresses', href: '/shop?category=dresses', icon: 'dress' },
+    { name: 'Tops', href: '/shop?category=tops', icon: 'tshirt' },
+    { name: 'Shoes', href: '/shop?category=shoes', icon: 'heel' },
+    { name: 'Bags', href: '/shop?category=bags', icon: 'tote' },
+    { name: 'Accessories', href: '/shop?category=accessories', icon: 'hat' },
+    { name: 'Sale', href: '/shop', variant: 'sale' },
   ],
 
   /** "Fall Collection" spotlight — hovering a name swaps the preview + stage image. */
@@ -142,7 +140,7 @@ export const siteContent: SiteContent = {
     {
       id: 'trench',
       name: 'Double-button trench coat',
-      href: '#trench-coat',
+      href: '/product/trench-coat',
       image: catWomen,
       alt: 'Model wearing a cream double-button trench coat suit',
       badge: '-25%',
@@ -152,7 +150,7 @@ export const siteContent: SiteContent = {
     {
       id: 'overshirt',
       name: 'Wool overshirt with pockets',
-      href: '#wool-overshirt',
+      href: '/shop',
       image: catMen,
       alt: 'Model wearing a brown wool overshirt with pockets',
       badge: '-25%',
@@ -162,7 +160,7 @@ export const siteContent: SiteContent = {
     {
       id: 'blazer',
       name: 'Double-button tailored blazer',
-      href: '#tailored-blazer',
+      href: '/shop?category=outerwear',
       image: catDresses,
       alt: 'Model wearing a tailored black double-button blazer dress',
       badge: '-25%',
@@ -206,7 +204,7 @@ export const siteContent: SiteContent = {
         colors: ['#f1ece3', '#d9c4a8'],
       },
     ],
-    bundle: { label: 'Buy At A Discount', price: 69.99, href: '#lookbook-bundle' },
+    bundle: { label: 'Buy At A Discount', price: 69.99, href: '/shop' },
   },
 
   /** Trending product grid — two rows of four cards under the spotlight. */
@@ -302,7 +300,7 @@ export const siteContent: SiteContent = {
   categoryCards: [
     { title: "Women's Collection", href: '/women', image: catWomen },
     { title: "Men's Collection", href: '/men', image: catMen },
-    { title: 'Dresses', href: '#dresses', image: catDresses },
-    { title: 'Accessories', href: '#accessories', image: catAccessories },
+    { title: 'Dresses', href: '/shop?category=dresses', image: catDresses },
+    { title: 'Accessories', href: '/shop?category=accessories', image: catAccessories },
   ],
 };

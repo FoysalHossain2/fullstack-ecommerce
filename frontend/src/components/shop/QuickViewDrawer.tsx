@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronLeftIcon,
@@ -14,6 +15,7 @@ import {
 import { RatingStars } from '../common/RatingStars';
 import { VariantSwatches } from '../common/VariantSwatches';
 import { formatMoney } from '@/lib/format';
+import { useStore } from '@/context/StoreContext';
 import type { ShopProduct } from '@/api/content/types';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -110,9 +112,8 @@ function ZoomPane({ src, pos }: ZoomPaneProps) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[12px] bg-[#f4f3f1] transition-opacity duration-150 ${
-        pos.on ? 'opacity-100' : 'opacity-0'
-      }`}
+      className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[12px] bg-[#f4f3f1] transition-opacity duration-150 ${pos.on ? 'opacity-100' : 'opacity-0'
+        }`}
     >
       <div
         className="h-full w-full"
@@ -141,20 +142,22 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
   const firstAvailable = product.sizes.find((s) => !soldOutSizes.includes(s)) ?? product.sizes[0];
 
   const [variantIndex, setVariantIndex] = useState(initialVariantIndex);
-  const [shotIndex, setShotIndex]       = useState(0);
-  const [size, setSize]                 = useState<string | undefined>(
+  const [shotIndex, setShotIndex] = useState(0);
+  const [size, setSize] = useState<string | undefined>(
     product.sizes.includes('L') && !soldOutSizes.includes('L') ? 'L' : firstAvailable,
   );
-  const [qty, setQty]       = useState(1);
-  const [added, setAdded]   = useState(false);
-  const [wished, setWished] = useState(false);
-  const [cmp, setCmp]       = useState(false);
-  const [zoom, setZoom]     = useState<ZoomPos>({ x: 0.5, y: 0.5, on: false });
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const [cmp, setCmp] = useState(false);
+  const [zoom, setZoom] = useState<ZoomPos>({ x: 0.5, y: 0.5, on: false });
+  const navigate = useNavigate();
+  const { addToCart, isWishlisted, toggleWishlist } = useStore();
+  const wished = isWishlisted(product.id);
 
-  const gallery    = useMemo(() => buildGallery(product), [product]);
+  const gallery = useMemo(() => buildGallery(product), [product]);
   const totalShots = gallery.length;
-  const shot       = gallery[shotIndex] ?? gallery[0]!;
-  const variant    = product.variants[variantIndex] ?? product.variants[0]!;
+  const shot = gallery[shotIndex] ?? gallery[0]!;
+  const variant = product.variants[variantIndex] ?? product.variants[0]!;
 
   const discount =
     product.badge ??
@@ -164,7 +167,7 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
   useEffect(() => {
     const idx = gallery.findIndex((s) => s.variantIndex === initialVariantIndex);
     setShotIndex(idx >= 0 ? idx : 0);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // keep variantIndex in sync with shotIndex
@@ -189,7 +192,7 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
   const next = () => setShotIndex((i) => (i + 1) % totalShots);
 
   const categoryLabel = categoryLabels[product.category] ?? 'Clothing';
-  const total         = product.price * qty;
+  const total = product.price * qty;
 
   return (
     <>
@@ -216,9 +219,8 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
               onClick={() => setShotIndex(i)}
               aria-label={`Image ${i + 1}`}
               aria-current={i === shotIndex || undefined}
-              className={`shrink-0 overflow-hidden rounded-[6px] border-2 transition-all ${
-                i === shotIndex ? 'border-ink' : 'border-transparent opacity-60 hover:opacity-100 hover:border-line'
-              }`}
+              className={`shrink-0 overflow-hidden rounded-[6px] border-2 transition-all ${i === shotIndex ? 'border-ink' : 'border-transparent opacity-60 hover:opacity-100 hover:border-line'
+                }`}
               style={{ width: 64, height: 64 }}
             >
               <img src={s.src} alt={s.alt} draggable="false" loading="lazy" className="h-full w-full object-cover" />
@@ -349,11 +351,10 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
                     <button
                       key={opt} type="button"
                       onClick={() => setSize(opt)} disabled={na} aria-pressed={size === opt}
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border text-[12px] transition-colors ${
-                        na ? 'cursor-not-allowed border-line text-muted opacity-40'
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border text-[12px] transition-colors ${na ? 'cursor-not-allowed border-line text-muted opacity-40'
                           : size === opt ? 'border-ink bg-ink text-white'
-                          : 'border-line text-ink hover:border-ink'
-                      }`}
+                            : 'border-line text-ink hover:border-ink'
+                        }`}
                     >{opt}</button>
                   );
                 })}
@@ -378,7 +379,23 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
           {/* add to cart row */}
           <div className="mt-5 flex items-center gap-2">
             <button
-              type="button" onClick={() => setAdded(true)} disabled={!product.inStock}
+              type="button"
+              onClick={() => {
+                addToCart({
+                  id: product.id,
+                  ...(product.slug ? { slug: product.slug } : {}),
+                  name: product.name,
+                  category: product.category,
+                  price: product.price,
+                  ...(product.compareAt !== undefined ? { compareAt: product.compareAt } : {}),
+                  image: variant.image,
+                  color: variant.name,
+                  ...(size ? { size } : {}),
+                  quantity: qty,
+                });
+                setAdded(true);
+              }}
+              disabled={!product.inStock}
               className="h-11 flex-1 rounded-full bg-ink text-[10.5px] font-semibold tracking-[0.13em] text-white uppercase hover:bg-ink-soft disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {product.inStock ? (added ? 'Added ✓' : `Add to cart — ${formatMoney(total)}`) : 'Sold out'}
@@ -387,15 +404,53 @@ function QuickViewContent({ product, initialVariantIndex, categoryLabels, onClos
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors ${cmp ? 'border-ink bg-ink text-white' : 'border-line text-ink hover:border-ink'}`}>
               <CompareIcon size={16} />
             </button>
-            <button type="button" onClick={() => setWished((v) => !v)} aria-pressed={wished} aria-label="Wishlist"
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors ${wished ? 'border-brand text-brand' : 'border-line text-ink hover:border-ink'}`}>
-              <HeartIcon size={16} fill={wished ? 'currentColor' : 'none'} />
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  toggleWishlist({
+                    id: product.id,
+                    ...(product.slug ? { slug: product.slug } : {}),
+                    name: product.name,
+                    category: product.category,
+                    price: product.price,
+                    ...(product.compareAt !== undefined ? { compareAt: product.compareAt } : {}),
+                    image: variant.image,
+                    color: variant.name,
+                    ...(size ? { size } : {}),
+                    inStock: product.inStock,
+                  })
+                }
+                aria-pressed={wished}
+                aria-label="Wishlist"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors ${wished ? 'border-brand text-brand' : 'border-line text-ink hover:border-ink'}`}
+              >
+                <HeartIcon size={16} fill={wished ? 'currentColor' : 'none'} />
+              </button>
           </div>
 
           {/* buy it now */}
           <button
-            type="button" disabled={!product.inStock}
+            type="button"
+            disabled={!product.inStock}
+            onClick={() => {
+              addToCart(
+                {
+                  id: product.id,
+                  ...(product.slug ? { slug: product.slug } : {}),
+                  name: product.name,
+                  category: product.category,
+                  price: product.price,
+                  ...(product.compareAt !== undefined ? { compareAt: product.compareAt } : {}),
+                  image: variant.image,
+                  color: variant.name,
+                  ...(size ? { size } : {}),
+                  quantity: qty,
+                },
+                false,
+              );
+              onClose();
+              navigate('/checkout');
+            }}
             className="mt-2.5 h-11 w-full rounded-full bg-brand text-[10.5px] font-semibold tracking-[0.13em] text-white uppercase hover:bg-[#c52825] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             Buy it now
