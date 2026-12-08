@@ -186,6 +186,14 @@ export function CloseIcon({ size = 22, strokeWidth = 1.9, ...props }: IconProps)
   );
 }
 
+export function CheckIcon({ size = 18, strokeWidth = 2, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>
+      <path d="m4.8 12.6 4.6 4.6 9.8-10" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon({ size = 18, strokeWidth = 1.9, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={strokeWidth} {...baseProps} {...props}>

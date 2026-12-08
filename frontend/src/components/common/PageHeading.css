@@ -1,0 +1,100 @@
+/* Route-level page header shared by Checkout and Wishlist.
+   Beige band with the concentric arc motif from the storefront references. */
+
+.page-heading {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #f8f6f3 0%, #f4f1ed 100%);
+}
+
+.page-heading__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 34px;
+}
+
+.page-heading__title {
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.page-heading__subtitle {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted-2);
+}
+
+.page-heading__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted-2);
+}
+
+.page-heading__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-heading__crumb a {
+  transition: color 0.2s ease;
+}
+
+.page-heading__crumb a:hover {
+  color: var(--red);
+}
+
+.page-heading__crumb [aria-current='page'] {
+  color: var(--ink);
+}
+
+.page-heading__sep {
+  color: #c2c2c8;
+}
+
+/* Decorative arcs — clipped by the band, purely visual. */
+.page-heading__arc {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-heading__arc--wide {
+  top: -300px;
+  right: -190px;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(226, 49, 47, 0.16);
+  background: rgba(243, 228, 226, 0.5);
+}
+
+.page-heading__arc--tight {
+  top: -220px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(226, 49, 47, 0.24);
+}
+
+@media (min-width: 768px) {
+  .page-heading__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 52px;
+  }
+
+  .page-heading__crumbs {
+    padding-top: 4px;
+  }
+}

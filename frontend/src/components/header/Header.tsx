@@ -3,25 +3,19 @@ import { Link } from 'react-router-dom';
 import TopBar from './TopBar';
 import SearchBar, { type SearchPayload } from './SearchBar';
 import MainNav from './MainNav';
-import AuthModal, { type AuthUser } from './AuthModal';
+import AuthModal from './AuthModal';
 import CartDrawer from '../shop/CartDrawer';
 import { CartIcon, HeartIcon, PhoneIcon, UserIcon } from '../icons';
 import { useStore } from '@/context/StoreContext';
+import {
+  AUTH_CHANGED_EVENT,
+  AUTH_USER_STORAGE_KEY,
+  OPEN_AUTH_EVENT,
+  readStoredUser,
+  type StoredUser,
+} from '@/lib/storedUser';
 import type { AnchorLink, NavItem, PhoneLink } from '@/api/content/types';
 import './Header.css';
-
-function readStoredUser(): AuthUser | null {
-  try {
-    const raw = localStorage.getItem('roiser_auth_user');
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<AuthUser>;
-    return parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string'
-      ? (parsed as AuthUser)
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 function getAvatarDataUri(name: string): string {
   const initial = (name.trim().charAt(0) || 'U').toUpperCase();
@@ -49,10 +43,17 @@ export default function Header({
   onSearch,
 }: HeaderProps) {
   const [authOpen, setAuthOpen] = useState(false);
-  const [authUser, setAuthUser] = useState<AuthUser | null>(() => readStoredUser());
+  const [authUser, setAuthUser] = useState<StoredUser | null>(() => readStoredUser());
   const [menuOpen, setMenuOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const { cartCount, cartTotal, setCartOpen, wishlist } = useStore();
+
+  // Other screens (e.g. checkout's "Click here to login") ask for the modal via an event.
+  useEffect(() => {
+    const openAuth = () => setAuthOpen(true);
+    window.addEventListener(OPEN_AUTH_EVENT, openAuth);
+    return () => window.removeEventListener(OPEN_AUTH_EVENT, openAuth);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -75,7 +76,7 @@ export default function Header({
     } catch {
       // Clear local session even if network request fails
     }
-    localStorage.removeItem('roiser_auth_user');
+    localStorage.removeItem(AUTH_USER_STORAGE_KEY);
     setAuthUser(null);
   };
 
@@ -199,6 +200,7 @@ export default function Header({
         onAuthSuccess={(user) => {
           setAuthUser(user);
           setMenuOpen(false);
+          window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
         }}
       />
 
